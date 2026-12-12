@@ -50,7 +50,7 @@
   }
   function render(s) {
     var when = new Date(s.updated);
-    $("#updated").textContent = "Updated " + ago(s.updated) + " · " + when.toLocaleString([], { dateStyle: "medium", timeStyle: "short" });
+    $("#updated").textContent = "Updated " + ago(s.updated) + " · " + when.toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Dubai" }) + " UAE time";
     var pill = $("#live-pill"), fresh = (Date.now() - Date.parse(s.updated)) < 3 * 3600e3;
     pill.classList.toggle("is-live", fresh);
     pill.querySelector("span").textContent = fresh ? "Live · " + ago(s.updated) : "Last update " + ago(s.updated);
