@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-12T08:29:38+00:00",
- "overall": 56,
+ "updated": "2026-12-12T08:32:25+00:00",
+ "overall": 61,
  "jobs": {
-  "running": 3,
-  "queued": 29
+  "running": 2,
+  "queued": 37
  },
  "experiments": [
   {
@@ -88,8 +88,8 @@
    "id": "retail",
    "name": "Customer service (retail)",
    "what": "A customer-service agent for an online store talks to a simulated customer, on the public τ²-bench retail tasks.",
-   "now": "The labelling bug is found and fixed (no previously correct label changed); all four conversation pools are being relabelled with the fixed teacher.",
-   "progress": 44,
+   "now": "Teacher labels are fixed and complete. Training 21 models (7 training methods × 3 data splits) one after another.",
+   "progress": 58,
    "stages": [
     {
      "name": "Design",
@@ -103,13 +103,13 @@
     },
     {
      "name": "Teacher labels",
-     "state": "active",
-     "detail": "bug fixed; relabelling 4 pools × 600"
+     "state": "done",
+     "detail": "4 pools × 600 conversations, 0 errors"
     },
     {
      "name": "Training",
      "state": "active",
-     "detail": "2 of 12 first-round models trained"
+     "detail": "2 of 21 models trained"
     },
     {
      "name": "Evaluation",
