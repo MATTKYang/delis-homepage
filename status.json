@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-12T14:18:57+00:00",
- "overall": 61,
+ "updated": "2026-12-12T16:14:48+00:00",
+ "overall": 66,
  "jobs": {
-  "running": 3,
-  "queued": 39
+  "running": 2,
+  "queued": 40
  },
  "experiments": [
   {
@@ -44,8 +44,8 @@
    "id": "scim",
    "name": "Identity API (SCIM)",
    "what": "An agent manages user accounts and groups through the SCIM standard, then is tested on servers written independently of its training.",
-   "now": "Method frozen. Sealed test cases: reference runs finished on both test servers; the final counting step is queued. A dress rehearsal of the scoring pipeline waits for GPUs.",
-   "progress": 64,
+   "now": "Sealed test cases are fixed: 4,032 checked on two test servers, none invalid. The sealed evaluation (about 72,000 conversations) starts as soon as GPUs free up; a short dress rehearsal of the scoring runs first on the same service.",
+   "progress": 79,
    "stages": [
     {
      "name": "Design and list of open details",
@@ -69,13 +69,13 @@
     },
     {
      "name": "Test cases and method freeze",
-     "state": "active",
-     "detail": "method frozen 12 Dec; sealed test cases being built"
+     "state": "done",
+     "detail": "method frozen and test cases fixed, 12 Dec"
     },
     {
      "name": "Sealed evaluation",
-     "state": "todo",
-     "detail": ""
+     "state": "active",
+     "detail": "waiting for GPUs"
     },
     {
      "name": "Final analysis",
