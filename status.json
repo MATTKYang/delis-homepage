@@ -1,0 +1,150 @@
+{
+ "updated": "2026-12-12T07:23:49+00:00",
+ "overall": 56,
+ "jobs": {
+  "running": 2,
+  "queued": 29
+ },
+ "experiments": [
+  {
+   "id": "tier1",
+   "name": "Tier-1: controlled test worlds",
+   "what": "Generated worlds for orders, support tickets and access requests, where the exact right answer is always known.",
+   "now": "Evaluating the trained models on test worlds that stayed sealed since the start.",
+   "progress": 60,
+   "stages": [
+    {
+     "name": "Design and test worlds",
+     "state": "done",
+     "detail": "6 worlds, 10 open details each"
+    },
+    {
+     "name": "Training",
+     "state": "done",
+     "detail": "all methods, several seeds"
+    },
+    {
+     "name": "Main test",
+     "state": "done",
+     "detail": "passed its pre-registered check; gain grows with rarity"
+    },
+    {
+     "name": "Sealed test worlds",
+     "state": "active",
+     "detail": "0 of 18 evaluation jobs finished"
+    },
+    {
+     "name": "Final analysis",
+     "state": "todo",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "id": "scim",
+   "name": "Identity API (SCIM)",
+   "what": "An agent manages user accounts and groups through the SCIM standard, then is tested on servers written independently of its training.",
+   "now": "Dress rehearsal of the sealed test on a development server: 267 of 2016 reference runs done.",
+   "progress": 64,
+   "stages": [
+    {
+     "name": "Design and list of open details",
+     "state": "done",
+     "detail": "9 open details"
+    },
+    {
+     "name": "Training",
+     "state": "done",
+     "detail": "20 models: 4 methods × 5 seeds"
+    },
+    {
+     "name": "Development check",
+     "state": "done",
+     "detail": ""
+    },
+    {
+     "name": "Independent test server",
+     "state": "done",
+     "detail": "written and reviewed by separate roles"
+    },
+    {
+     "name": "Test cases and method freeze",
+     "state": "active",
+     "detail": "rehearsal first, then the sealed run"
+    },
+    {
+     "name": "Sealed evaluation",
+     "state": "todo",
+     "detail": ""
+    },
+    {
+     "name": "Final analysis",
+     "state": "todo",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "id": "retail",
+   "name": "Customer service (retail)",
+   "what": "A customer-service agent for an online store talks to a simulated customer, on the public τ²-bench retail tasks.",
+   "now": "Training the first models while a labelling bug that affected about 4% of conversations is fixed.",
+   "progress": 43,
+   "stages": [
+    {
+     "name": "Design",
+     "state": "done",
+     "detail": ""
+    },
+    {
+     "name": "Training conversations",
+     "state": "done",
+     "detail": "4 pools × 600 conversations"
+    },
+    {
+     "name": "Teacher labels",
+     "state": "active",
+     "detail": "fixing a bug, then relabelling"
+    },
+    {
+     "name": "Training",
+     "state": "active",
+     "detail": "1 of 12 first-round models trained"
+    },
+    {
+     "name": "Evaluation",
+     "state": "todo",
+     "detail": ""
+    },
+    {
+     "name": "Final analysis",
+     "state": "todo",
+     "detail": ""
+    }
+   ]
+  }
+ ],
+ "next": [
+  {
+   "when": "December",
+   "now": true,
+   "title": "Sealed test for the identity API",
+   "text": "Build the test cases, freeze the method, then score 20 trained models on servers they never saw."
+  },
+  {
+   "when": "December",
+   "title": "Sealed Tier-1 worlds",
+   "text": "Finish scoring the Tier-1 models on the held-out worlds and run the planned analysis."
+  },
+  {
+   "when": "December to January",
+   "title": "Customer-service results",
+   "text": "Finish the labels, train every variant, and test against a simulated customer."
+  },
+  {
+   "when": "January",
+   "title": "Write-up",
+   "text": "Bring the three experiments into one paper, with review rounds before submission."
+  }
+ ]
+}
