@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-12T10:47:47+00:00",
+ "updated": "2026-12-12T11:21:55+00:00",
  "overall": 61,
  "jobs": {
   "running": 2,
-  "queued": 42
+  "queued": 41
  },
  "experiments": [
   {
@@ -44,7 +44,7 @@
    "id": "scim",
    "name": "Identity API (SCIM)",
    "what": "An agent manages user accounts and groups through the SCIM standard, then is tested on servers written independently of its training.",
-   "now": "Dress rehearsal of the sealed test on a development server: 2016 of 2016 reference runs done.",
+   "now": "Method frozen. An independent evaluator is building the sealed test cases while a dress rehearsal checks the scoring pipeline end to end.",
    "progress": 64,
    "stages": [
     {
@@ -70,7 +70,7 @@
     {
      "name": "Test cases and method freeze",
      "state": "active",
-     "detail": "rehearsal first, then the sealed run"
+     "detail": "method frozen 12 Dec; sealed test cases being built"
     },
     {
      "name": "Sealed evaluation",
