@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-12T08:14:34+00:00",
+ "updated": "2026-12-12T08:29:38+00:00",
  "overall": 56,
  "jobs": {
-  "running": 2,
-  "queued": 33
+  "running": 3,
+  "queued": 29
  },
  "experiments": [
   {
@@ -89,7 +89,7 @@
    "name": "Customer service (retail)",
    "what": "A customer-service agent for an online store talks to a simulated customer, on the public τ²-bench retail tasks.",
    "now": "The labelling bug is found and fixed (no previously correct label changed); all four conversation pools are being relabelled with the fixed teacher.",
-   "progress": 43,
+   "progress": 44,
    "stages": [
     {
      "name": "Design",
@@ -109,7 +109,7 @@
     {
      "name": "Training",
      "state": "active",
-     "detail": "1 of 12 first-round models trained"
+     "detail": "2 of 12 first-round models trained"
     },
     {
      "name": "Evaluation",
