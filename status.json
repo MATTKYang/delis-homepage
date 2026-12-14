@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-14T17:11:14+00:00",
+ "updated": "2026-12-14T17:34:07+00:00",
  "overall": 68,
  "jobs": {
   "running": 2,
-  "queued": 34
+  "queued": 36
  },
  "experiments": [
   {
@@ -44,7 +44,7 @@
    "id": "scim",
    "name": "Identity API (SCIM)",
    "what": "An agent manages user accounts and groups through the SCIM standard, then is tested on servers written independently of its training.",
-   "now": "Sealed evaluation running on two GPU services: about 44,600 of 71,750 conversations done. The scoring dress rehearsal passed. Expected to finish around 15 Dec.",
+   "now": "Sealed evaluation running on two GPU services: about 54,800 of 71,750 conversations done (76%); the work was rebalanced across the two services. The scoring dress rehearsal passed. Expected to finish around midday 15 Dec (UAE time).",
    "progress": 79,
    "stages": [
     {
@@ -75,7 +75,7 @@
     {
      "name": "Sealed evaluation",
      "state": "active",
-     "detail": "about 62% done"
+     "detail": "about 76% done"
     },
     {
      "name": "Final analysis",
