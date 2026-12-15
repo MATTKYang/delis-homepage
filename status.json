@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-15T11:04:05+00:00",
+ "updated": "2026-12-15T11:34:11+00:00",
  "overall": 75,
  "jobs": {
   "running": 2,
-  "queued": 33
+  "queued": 32
  },
  "experiments": [
   {
@@ -109,7 +109,7 @@
     {
      "name": "Training",
      "state": "active",
-     "detail": "3 of 21 models trained"
+     "detail": "4 of 21 models trained"
     },
     {
      "name": "Evaluation",
