@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-15T08:52:10+00:00",
- "overall": 68,
+ "updated": "2026-12-15T09:18:50+00:00",
+ "overall": 75,
  "jobs": {
-  "running": 3,
+  "running": 2,
   "queued": 34
  },
  "experiments": [
@@ -44,8 +44,8 @@
    "id": "scim",
    "name": "Identity API (SCIM)",
    "what": "An agent manages user accounts and groups through the SCIM standard, then is tested on servers written independently of its training.",
-   "now": "Sealed evaluation running on two GPU services: about 67,600 of 71,750 conversations done (94%); the work was rebalanced across the two services. The scoring dress rehearsal passed. Expected to finish this afternoon, 15 Dec (UAE time).",
-   "progress": 79,
+   "now": "Finished 15 Dec (UAE time). Trained agents handled the tricky cases safely and completely far more often than an untrained agent given the documentation: 79% against 36%, on both test servers. Our method was not clearly better than training on a single simulator (+4.7 points, not significant after the planned correction, and ahead on only one of the two servers). By the rule we fixed in advance, the paper's headline is therefore the mechanism shown in the controlled worlds, not this transfer test.",
+   "progress": 100,
    "stages": [
     {
      "name": "Design and list of open details",
@@ -74,13 +74,13 @@
     },
     {
      "name": "Sealed evaluation",
-     "state": "active",
-     "detail": "about 94% done"
+     "state": "done",
+     "detail": "71,750 conversations, none missing"
     },
     {
      "name": "Final analysis",
-     "state": "todo",
-     "detail": ""
+     "state": "done",
+     "detail": "pre-registered analysis run 15 Dec; mixed result"
     }
    ]
   },
@@ -127,14 +127,15 @@
  "next": [
   {
    "when": "December",
-   "now": true,
-   "title": "Sealed test for the identity API",
-   "text": "Build the test cases, freeze the method, then score 20 trained models on servers they never saw."
+   "now": false,
+   "title": "Sealed test for the identity API (done)",
+   "text": "Scored 20 trained models on two servers they never saw; result mixed, reported in full."
   },
   {
    "when": "December",
    "title": "Sealed Tier-1 worlds",
-   "text": "Finish scoring the Tier-1 models on the held-out worlds and run the planned analysis."
+   "text": "Finish scoring the Tier-1 models on the held-out worlds and run the planned analysis.",
+   "now": true
   },
   {
    "when": "December to January",
