@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T14:19:34+00:00",
+ "updated": "2026-12-15T15:32:03+00:00",
  "overall": 75,
  "jobs": {
   "running": 2,
@@ -44,7 +44,7 @@
    "id": "scim",
    "name": "Identity API (SCIM)",
    "what": "An agent manages user accounts and groups through the SCIM standard, then is tested on servers written independently of its training.",
-   "now": "Finished 15 Dec (UAE time). Trained agents handled the tricky cases safely and completely far more often than an untrained agent given the documentation: 79% against 36%, on both test servers. Our method was not clearly better than training on a single simulator (+4.7 points, not significant after the planned correction, and ahead on only one of the two servers). By the rule we fixed in advance, the paper's headline is therefore the mechanism shown in the controlled worlds, not this transfer test.",
+   "now": "Finished 15 Dec (UAE time). Trained agents handled the tricky cases safely and completely far more often than an untrained agent given the documentation: 79% against 36%, on both test servers. Our method was not clearly better than training on a single simulator (+4.7 points, not significant after the planned correction, and ahead on only one of the two servers). By the rule we fixed in advance, the paper's headline is therefore the mechanism shown in the controlled worlds, not this transfer test. A check made after the test found problems in how some cases on one server were classified and scored; with those cases set aside the conclusions are unchanged, and the paper reports both.",
    "progress": 100,
    "stages": [
     {
@@ -88,7 +88,7 @@
    "id": "retail",
    "name": "Customer service (retail)",
    "what": "A customer-service agent for an online store talks to a simulated customer, on the public τ²-bench retail tasks.",
-   "now": "Teacher labels are fixed and complete. Training 21 models (7 training methods × 3 data splits) one after another.",
+   "now": "Teacher labels are fixed and complete. Training 21 models (7 training methods × 3 data splits) on our own cluster. The first split's 7 models are tested against the simulated customer from late on 15 Dec (UAE time), which also checks the test setup before the other two splits finish (expected 17 Dec).",
    "progress": 58,
    "stages": [
     {
