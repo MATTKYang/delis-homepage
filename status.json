@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-16T05:20:26+00:00",
+ "updated": "2026-12-16T06:50:39+00:00",
  "overall": 79,
  "jobs": {
   "running": 2,
-  "queued": 23
+  "queued": 22
  },
  "experiments": [
   {
@@ -11,7 +11,7 @@
    "name": "Tier-1: controlled test worlds",
    "what": "Generated worlds for orders, support tickets and access requests, where the exact right answer is always known.",
    "now": "Evaluating the trained models on test worlds that stayed sealed since the start.",
-   "progress": 70,
+   "progress": 71,
    "stages": [
     {
      "name": "Design and test worlds",
@@ -31,7 +31,7 @@
     {
      "name": "Sealed test worlds",
      "state": "active",
-     "detail": "9 of 18 evaluation jobs finished"
+     "detail": "10 of 18 evaluation jobs finished"
     },
     {
      "name": "Final analysis",
