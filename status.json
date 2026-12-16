@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-16T16:54:29+00:00",
- "overall": 80,
+ "updated": "2026-12-16T17:54:38+00:00",
+ "overall": 81,
  "jobs": {
-  "running": 2,
+  "running": 1,
   "queued": 19
  },
  "experiments": [
@@ -11,7 +11,7 @@
    "name": "Tier-1: controlled test worlds",
    "what": "Generated worlds for orders, support tickets and access requests, where the exact right answer is always known.",
    "now": "Evaluating the trained models on test worlds that stayed sealed since the start: 20 of 24 evaluation runs are done. The shared cluster is very busy, so the last four are waiting in its queue; expected 18 to 19 Dec (UAE time).",
-   "progress": 74,
+   "progress": 76,
    "stages": [
     {
      "name": "Design and test worlds",
@@ -31,7 +31,7 @@
     {
      "name": "Sealed test worlds",
      "state": "active",
-     "detail": "13 of 18 evaluation jobs finished"
+     "detail": "14 of 18 evaluation jobs finished"
     },
     {
      "name": "Final analysis",
