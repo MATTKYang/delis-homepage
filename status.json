@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-16T03:18:45+00:00",
- "overall": 76,
+ "updated": "2026-12-16T03:20:10+00:00",
+ "overall": 79,
  "jobs": {
   "running": 2,
   "queued": 24
@@ -88,8 +88,8 @@
    "id": "retail",
    "name": "Customer service (retail)",
    "what": "A customer-service agent for an online store talks to a simulated customer, on the public τ²-bench retail tasks.",
-   "now": "Teacher labels are fixed and complete. Training 21 models (7 training methods × 3 data splits) on our own cluster. The first split's 7 models are tested against the simulated customer from late on 15 Dec (UAE time), which also checks the test setup before the other two splits finish (expected 17 Dec).",
-   "progress": 58,
+   "now": "Teacher labels are fixed and complete. The first data split's 7 models have been tested against the simulated customer (16 Dec, UAE time), and the test setup worked end to end. The other two splits train on our own cluster; all results are expected on 17 Dec (UAE time) and will be analysed together.",
+   "progress": 67,
    "stages": [
     {
      "name": "Design",
@@ -113,8 +113,8 @@
     },
     {
      "name": "Evaluation",
-     "state": "todo",
-     "detail": ""
+     "state": "active",
+     "detail": "1 of 3 data splits tested"
     },
     {
      "name": "Final analysis",
