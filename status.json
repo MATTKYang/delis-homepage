@@ -1,16 +1,16 @@
 {
- "updated": "2026-12-17T04:41:08+00:00",
+ "updated": "2026-12-17T05:37:03+00:00",
  "overall": 82,
  "jobs": {
-  "running": 0,
-  "queued": 18
+  "running": 1,
+  "queued": 11
  },
  "experiments": [
   {
    "id": "tier1",
    "name": "Tier-1: controlled test worlds",
    "what": "Generated worlds for orders, support tickets and access requests, where the exact right answer is always known.",
-   "now": "Evaluating the trained models on test worlds that stayed sealed since the start: 20 of 24 evaluation runs are done. The shared cluster is very busy, so the last four are waiting in its queue; expected 18 to 19 Dec (UAE time).",
+   "now": "All 24 evaluation runs on the sealed test worlds finished on 16 Dec (UAE time); the pre-registered analysis is running now.",
    "progress": 78,
    "stages": [
     {
@@ -88,7 +88,7 @@
    "id": "retail",
    "name": "Customer service (retail)",
    "what": "A customer-service agent for an online store talks to a simulated customer, on the public τ²-bench retail tasks.",
-   "now": "Teacher labels are fixed and complete. The first data split's 7 models have been tested against the simulated customer (16 Dec, UAE time), and the test setup worked end to end. Our usual cluster is very busy, so the other two splits now train on a second cluster, checked beforehand to train identically; testing stays on the usual cluster. All results are expected around 19 Dec (UAE time), depending on the queue.",
+   "now": "All 21 models are trained: the first split on our usual cluster, the other two on a second cluster checked beforehand to train identically. The first split has been tested; the other two are waiting for test time on the usual cluster, which is very busy, so results are expected around 20 Dec (UAE time).",
    "progress": 67,
    "stages": [
     {
@@ -109,7 +109,7 @@
     {
      "name": "Training",
      "state": "active",
-     "detail": "7 of 21 models trained"
+     "detail": "20 of 21 models trained"
     },
     {
      "name": "Evaluation",
