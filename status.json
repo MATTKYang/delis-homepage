@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-17T05:37:03+00:00",
- "overall": 82,
+ "updated": "2026-12-17T05:47:01+00:00",
+ "overall": 88,
  "jobs": {
-  "running": 1,
+  "running": 0,
   "queued": 11
  },
  "experiments": [
@@ -10,8 +10,8 @@
    "id": "tier1",
    "name": "Tier-1: controlled test worlds",
    "what": "Generated worlds for orders, support tickets and access requests, where the exact right answer is always known.",
-   "now": "All 24 evaluation runs on the sealed test worlds finished on 16 Dec (UAE time); the pre-registered analysis is running now.",
-   "progress": 78,
+   "now": "Finished 17 Dec (UAE time). On sealed test worlds that no method saw during training, agents trained with our method handled the tricky cases correctly 96% and 90% of the time, against 78% and 70% for agents trained on a single simulator, and ahead in every world but one, where the two were level. Where the test world behaves differently from the simulator's defaults, single-simulator training did worse than no training at all (13% against 57%). This comparison was registered in advance as descriptive, so it carries no significance test.",
+   "progress": 98,
    "stages": [
     {
      "name": "Design and test worlds",
@@ -35,8 +35,8 @@
     },
     {
      "name": "Final analysis",
-     "state": "todo",
-     "detail": ""
+     "state": "done",
+     "detail": "pre-registered descriptive analysis run 17 Dec"
     }
    ]
   },
