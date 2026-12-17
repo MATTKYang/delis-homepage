@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-17T05:47:07+00:00",
+ "updated": "2026-12-17T06:04:18+00:00",
  "overall": 88,
  "jobs": {
   "running": 0,
-  "queued": 11
+  "queued": 4
  },
  "experiments": [
   {
@@ -88,7 +88,7 @@
    "id": "retail",
    "name": "Customer service (retail)",
    "what": "A customer-service agent for an online store talks to a simulated customer, on the public τ²-bench retail tasks.",
-   "now": "All 21 models are trained: the first split on our usual cluster, the other two on a second cluster checked beforehand to train identically. The first split has been tested; the other two are waiting for test time on the usual cluster, which is very busy, so results are expected around 20 Dec (UAE time).",
+   "now": "All 21 models are trained: the first split on our usual cluster, the other two on a second cluster checked beforehand to train identically. The first split has been tested; the other two splits are queued for testing on the usual cluster now.",
    "progress": 67,
    "stages": [
     {
@@ -109,7 +109,7 @@
     {
      "name": "Training",
      "state": "active",
-     "detail": "20 of 21 models trained"
+     "detail": "21 of 21 models trained"
     },
     {
      "name": "Evaluation",
