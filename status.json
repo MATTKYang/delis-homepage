@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-18T02:22:21+00:00",
- "overall": 88,
+ "updated": "2026-12-18T02:25:17+00:00",
+ "overall": 97,
  "jobs": {
   "running": 0,
   "queued": 0
@@ -88,8 +88,8 @@
    "id": "retail",
    "name": "Customer service (retail)",
    "what": "A customer-service agent for an online store talks to a simulated customer, on the public τ²-bench retail tasks.",
-   "now": "All 21 models are trained: the first split on our usual cluster, the other two on a second cluster checked beforehand to train identically. The first split has been tested; the other two splits are queued for testing on the usual cluster now.",
-   "progress": 67,
+   "now": "Finished 18 Dec (UAE time). This shop scenario is our practice ground, and it turned out to leave no room for any training to help: even an agent trained on the exact test shop did no better than an untrained one given the rules. Our method's version here started every practice conversation at a tricky moment. Those agents never practised the start of a conversation, so they often got stuck repeating a customer lookup, and scored about 20 points lower. In our main tests, half of the practice conversations start from the beginning, and that problem did not appear there. We report this result in full as a lesson for the method's design.",
+   "progress": 92,
    "stages": [
     {
      "name": "Design",
@@ -108,7 +108,7 @@
     },
     {
      "name": "Training",
-     "state": "active",
+     "state": "done",
      "detail": "21 of 21 models trained"
     },
     {
@@ -118,7 +118,7 @@
     },
     {
      "name": "Final analysis",
-     "state": "todo",
+     "state": "done",
      "detail": ""
     }
    ]
