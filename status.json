@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-18T02:43:26+00:00",
- "overall": 99,
+ "updated": "2026-12-18T03:38:14+00:00",
+ "overall": 100,
  "jobs": {
   "running": 0,
   "queued": 0
@@ -11,7 +11,7 @@
    "name": "Tier-1: controlled test worlds",
    "what": "Generated worlds for orders, support tickets and access requests, where the exact right answer is always known.",
    "now": "Finished 17 Dec (UAE time). On sealed test worlds that neither method saw in training, agents trained with our method handled the tricky cases safely and completely 96% and 90% of the time, against 78% and 70% for agents trained on a single simulator, and ahead in every world but one, where the two were level. Where the test world behaves differently from the simulator's defaults, single-simulator training did worse than no training at all (13% against 57%). This comparison was registered in advance as descriptive, so it carries no significance test.",
-   "progress": 98,
+   "progress": 100,
    "stages": [
     {
      "name": "Design and test worlds",
@@ -30,8 +30,8 @@
     },
     {
      "name": "Sealed test worlds",
-     "state": "active",
-     "detail": "16 of 18 evaluation jobs finished"
+     "state": "done",
+     "detail": "18 of 18 evaluation jobs finished"
     },
     {
      "name": "Final analysis",
