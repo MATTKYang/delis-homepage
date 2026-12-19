@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-19T16:13:06+00:00",
- "overall": 100,
+ "updated": "2026-12-19T16:30:33+00:00",
+ "overall": 98,
  "jobs": {
   "running": 1,
   "queued": 5
@@ -88,8 +88,8 @@
    "id": "retail",
    "name": "Customer service (retail)",
    "what": "A customer-service agent for an online store talks to a simulated customer, on the public τ²-bench retail tasks.",
-   "now": "Finished 18 Dec (UAE time). This shop scenario is our practice ground, and with practice conversations written by a model the same size as the agent, no training helped: even an agent trained on one of the test shops itself did no better there than an untrained one given the rules. Our method's version here started every practice conversation at a tricky moment. Those agents never practised the start of a conversation, so they often got stuck repeating a customer lookup, and scored about 20 points lower. In our main tests, half of the practice conversations start from the beginning, and that problem did not appear there. We report this result in full as a lesson for the method's design.",
-   "progress": 100,
+   "now": "Finished 18 Dec (UAE time). This shop scenario is our practice ground, and with practice conversations written by a model the same size as the agent, no training helped: even an agent trained on one of the test shops itself did no better there than an untrained one given the rules. Our method's version here started every practice conversation at a tricky moment. Those agents never practised the start of a conversation, so they often got stuck repeating a customer lookup, and scored about 20 points lower. In our main tests, half of the practice conversations start from the beginning, and that problem did not appear there. We report this result in full as a lesson for the method's design. Update 19 Dec: following our mentor's review, we are rerunning this test with our method's standard setting, where half of the practice conversations start from the beginning. The rule for this rerun was written down before it started, and both versions will be reported.",
+   "progress": 93,
    "stages": [
     {
      "name": "Design",
@@ -120,6 +120,11 @@
      "name": "Final analysis",
      "state": "done",
      "detail": ""
+    },
+    {
+     "name": "Rerun with the standard setting",
+     "state": "active",
+     "detail": "6 models to train, then test"
     }
    ]
   }
