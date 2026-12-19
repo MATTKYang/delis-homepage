@@ -206,7 +206,8 @@ main > section > .wrap { width: var(--wrap); }
 .exp__now b { font: 500 12px var(--font-mono); text-transform: uppercase; letter-spacing: .05em; color: var(--p-muted); display: block; margin-bottom: 4px; }
 
 /* plan board: just finished / now / next / later */
-.board { display: grid; grid-template-columns: 1.1fr 1.3fr 1fr 1fr; gap: 16px; align-items: start; }
+.board { display: grid; grid-template-columns: 1fr 1.15fr 1fr; grid-template-rows: auto 1fr; grid-template-areas: "done now next" "done now later"; gap: 16px; align-items: start; }
+.col-plan.is-done { grid-area: done; } .col-plan.is-now { grid-area: now; } .col-plan.is-next { grid-area: next; } .col-plan.is-later { grid-area: later; }
 .col-plan { background: var(--p-bg); border: 1px solid var(--p-line); border-radius: var(--r-l); padding: 18px 20px 8px; }
 .col-plan.is-now { border-color: rgb(224 168 79 / .55); box-shadow: inset 0 3px 0 var(--warn); }
 .col-plan__head { display: flex; justify-content: space-between; align-items: center; font: 500 13px var(--font-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--p-muted); margin-bottom: 6px; }
@@ -233,7 +234,7 @@ main > section > .wrap { width: var(--wrap); }
 @media (max-width: 1080px) {
   .hero__grid, .split, .charts { grid-template-columns: 1fr; }
   .exps { grid-template-columns: 1fr 1fr; }
-  .board { grid-template-columns: 1fr 1fr; }
+  .board { grid-template-columns: 1fr 1fr; grid-template-areas: "now now" "done next" "done later"; grid-template-rows: auto auto 1fr; }
   .phases { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .phase h3 { font-size: 15px; }
   .nav__links { display: none; }
@@ -243,6 +244,7 @@ main > section > .wrap { width: var(--wrap); }
 @media (max-width: 720px) {
   body { font-size: 16px; }
   .cards, .exps, .board { grid-template-columns: 1fr; }
+  .board { grid-template-areas: "now" "done" "next" "later"; grid-template-rows: none; }
   .phases { grid-template-columns: 1fr; gap: 14px; }
   .phase { position: relative; padding-left: 22px; }
   .phase__seg { position: absolute; left: 0; top: 2px; bottom: 2px; width: 6px; height: auto; margin: 0; }

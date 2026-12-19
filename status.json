@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-19T16:45:37+00:00",
- "overall": 98,
+ "updated": "2026-12-19T16:50:16+00:00",
+ "overall": 92,
  "jobs": {
   "running": 1,
   "queued": 5
@@ -10,7 +10,8 @@
    "id": "tier1",
    "name": "Tier-1: controlled test worlds",
    "what": "Generated worlds for orders, support tickets and access requests, where the exact right answer is always known.",
-   "now": "Finished 17 Dec (UAE time). On sealed test worlds that neither method saw in training, agents trained with our method handled the tricky cases safely and completely 96% and 90% of the time, against 78% and 70% for agents trained on a single simulator, and ahead in every world but one, where the two were level. Where the test world behaves differently from the simulator's defaults, single-simulator training did worse than no training at all (13% against 57%). This comparison was registered in advance as descriptive, so it carries no significance test.",
+   "now": "Finished 17 Dec. On sealed test worlds that no method saw in training, agents trained with our method made the right call on tricky cases 96% and 90% of the time, against 78% and 70% for agents trained on one simulator. This comparison was registered in advance as descriptive.",
+   "badge": "Finished 17 Dec",
    "progress": 100,
    "stages": [
     {
@@ -44,7 +45,8 @@
    "id": "scim",
    "name": "Identity API (SCIM)",
    "what": "An agent manages user accounts and groups through the SCIM standard, then is tested on servers written independently of its training.",
-   "now": "Finished 15 Dec (UAE time). Trained agents handled the tricky cases safely and completely far more often than an untrained agent given the documentation: 79% against 36%, on both test servers. Our method was not clearly better than training on a single simulator (+4.7 points, not significant after the planned correction, and ahead on only one of the two servers). By the rule we fixed in advance, the paper's headline is therefore the mechanism shown in the controlled worlds, not this transfer test. A check made after the test found problems in how some cases on one server were classified and scored; with those cases set aside the conclusions are unchanged, and the paper reports both.",
+   "now": "Finished 15 Dec. Trained agents handled tricky cases safely 79% of the time, against 36% for an untrained agent given the documentation. Ours was not clearly better than training on one simulator (+4.7 points, not significant after the planned correction), so the paper's headline rests on the controlled worlds.",
+   "badge": "Finished 15 Dec",
    "progress": 100,
    "stages": [
     {
@@ -88,8 +90,9 @@
    "id": "retail",
    "name": "Customer service (retail)",
    "what": "A customer-service agent for an online store talks to a simulated customer, on the public τ²-bench retail tasks.",
-   "now": "Finished 18 Dec (UAE time). This shop scenario is our practice ground, and with practice conversations written by a model the same size as the agent, no training helped: even an agent trained on one of the test shops itself did no better there than an untrained one given the rules. Our method's version here started every practice conversation at a tricky moment. Those agents never practised the start of a conversation, so they often got stuck repeating a customer lookup, and scored about 20 points lower. In our main tests, half of the practice conversations start from the beginning, and that problem did not appear there. We report this result in full as a lesson for the method's design. Update 19 Dec: following our mentor's review, we are rerunning this test with our method's standard setting, where half of the practice conversations start from the beginning. The rule for this rerun was written down before it started, and both versions will be reported.",
-   "progress": 93,
+   "now": "Finished 18 Dec: no training helped here. Our version started every practice conversation at a tricky moment and scored about 20 points lower. Now rerunning it with our standard setting, where half start from the beginning; the rule was written down before the rerun began.",
+   "badge": "Rerun in progress",
+   "progress": 75,
    "stages": [
     {
      "name": "Design",
@@ -122,9 +125,14 @@
      "detail": ""
     },
     {
-     "name": "Rerun with the standard setting",
+     "name": "Rerun: training",
      "state": "active",
-     "detail": "6 models to train, then test"
+     "detail": "0 of 6 models trained"
+    },
+    {
+     "name": "Rerun: test and comparison",
+     "state": "todo",
+     "detail": "3 data splits, then the five planned comparisons"
     }
    ]
   }
@@ -189,6 +197,33 @@
    "when": "2027",
    "title": "Follow-up project",
    "text": "More kinds of service, and agents that keep working safely when their tools change."
+  }
+ ],
+ "phases": [
+  {
+   "name": "Design and theory",
+   "when": "Oct to Nov",
+   "state": "done"
+  },
+  {
+   "name": "Three experiments",
+   "when": "Nov to 18 Dec",
+   "state": "done"
+  },
+  {
+   "name": "Review and extra checks",
+   "when": "From 19 Dec",
+   "state": "active"
+  },
+  {
+   "name": "Paper submission",
+   "when": "January",
+   "state": "todo"
+  },
+  {
+   "name": "Follow-up project",
+   "when": "2027",
+   "state": "todo"
   }
  ]
 }
