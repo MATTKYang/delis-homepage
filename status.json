@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T16:30:33+00:00",
+ "updated": "2026-12-19T16:45:37+00:00",
  "overall": 98,
  "jobs": {
   "running": 1,
@@ -131,26 +131,64 @@
  ],
  "next": [
   {
+   "status": "done",
+   "when": "10 Dec",
+   "title": "Main test",
+   "text": "Passed its pre-registered check: starting practice at open details helps most where they are rarest."
+  },
+  {
+   "status": "done",
+   "when": "15 Dec",
+   "title": "Identity-system test",
+   "text": "Big gain over an untrained agent on two sealed servers; not clearly better than training on one simulator."
+  },
+  {
+   "status": "done",
+   "when": "17 Dec",
+   "title": "Sealed test worlds",
+   "text": "18 to 20 points above training on one simulator, on worlds no method saw in training."
+  },
+  {
+   "status": "done",
+   "when": "18 Dec",
+   "title": "Shop test",
+   "text": "No training helped there, and starting every practice conversation at an open detail hurt."
+  },
+  {
+   "status": "now",
+   "when": "19 to 21 Dec",
+   "title": "Shop test rerun",
+   "text": "Same test with our standard setting: half of the practice conversations start from the beginning. The rule was written down first."
+  },
+  {
+   "status": "now",
    "when": "December",
-   "now": false,
-   "title": "Sealed test for the identity API (done)",
-   "text": "Scored 20 trained models on two servers they never saw; result mixed, reported in full."
+   "title": "The cost of checking",
+   "text": "How often each agent checks before acting, and how many tool calls and words it spends. So far ours checks about as often as the ideal policy."
   },
   {
+   "status": "now",
    "when": "December",
-   "title": "Sealed Tier-1 worlds",
-   "text": "Finish scoring the Tier-1 models on the held-out worlds and run the planned analysis.",
-   "now": true
+   "title": "When our method helps",
+   "text": "Comparing the tests. Early sign: the gain over one simulator is largest when that simulator's teacher never checks."
   },
   {
-   "when": "December to January",
-   "title": "Customer-service results",
-   "text": "Finish the labels, train every variant, and test against a simulated customer."
+   "status": "now",
+   "when": "December",
+   "title": "A sharper write-up",
+   "text": "The core idea in one sentence, and evidence from 121 real API changes that open details matter in practice."
   },
   {
+   "status": "next",
    "when": "January",
-   "title": "Write-up",
-   "text": "Bring the three experiments into one paper, with review rounds before submission."
+   "title": "Paper submission",
+   "text": "All results in one paper, with review rounds before it goes out."
+  },
+  {
+   "status": "later",
+   "when": "2027",
+   "title": "Follow-up project",
+   "text": "More kinds of service, and agents that keep working safely when their tools change."
   }
  ]
 }

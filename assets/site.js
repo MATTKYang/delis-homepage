@@ -55,35 +55,75 @@
     pill.classList.toggle("is-live", fresh);
     pill.querySelector("span").textContent = fresh ? "Live · " + ago(s.updated) : "Last update " + ago(s.updated);
 
-    $("#overall").hidden = false;
-    $("#overall-pct").textContent = s.overall;
-    var meter = $("#overall-meter"); meter.setAttribute("aria-valuenow", s.overall);
-    requestAnimationFrame(function () { meter.firstElementChild.style.width = s.overall + "%"; });
-    var j = s.jobs || {};
-    $("#jobs").textContent = "Cluster right now: " + (j.running || 0) + " jobs running, " + (j.queued || 0) + " waiting in the queue.";
+    var ICON = {
+      done: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>',
+      active: '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/></svg>',
+      todo: '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2"/></svg>'
+    };
+    var WORD = { done: "finished", active: "in progress", todo: "not started" };
 
+    // ---- project phases: one segment per phase, the current one marked ----
+    var phases = s.phases || [];
+    $("#roadmap").hidden = !phases.length;
+    var pl = $("#phases"); pl.innerHTML = "";
+    phases.forEach(function (ph, k) {
+      var st = ph.state === "done" || ph.state === "active" ? ph.state : "todo";
+      var li = el("li", "phase is-" + st);
+      if (st === "active") li.setAttribute("aria-current", "step");
+      li.innerHTML = '<span class="phase__seg" aria-hidden="true"></span>' +
+        '<span class="phase__head"><span class="phase__icon">' + ICON[st] + '</span><span class="phase__n">' + (k + 1) + "</span>" +
+        (st === "active" ? '<span class="tag">We are here</span>' : "") + "</span>" +
+        "<h3>" + esc(ph.name) + "</h3><p>" + esc(ph.when) + '<span class="visually-hidden"> · ' + WORD[st] + "</span></p>";
+      pl.appendChild(li);
+    });
+    var j = s.jobs || {};
+    var busy = (j.running || 0) + (j.queued || 0) > 0;
+    $("#jobs").classList.toggle("is-busy", busy);
+    $("#jobs span").textContent = busy ? "On the cluster right now: " + (j.running || 0) + " running, " + (j.queued || 0) + " waiting in the queue."
+      : "No jobs on the cluster right now.";
+
+    // ---- experiments: a segmented bar, one segment per stage ----
     var box = $("#exps"); box.innerHTML = "";
     (s.experiments || []).forEach(function (x) {
-      var card = el("article", "exp");
-      var st = (x.stages || []).map(function (g) {
-        return '<li class="stage is-' + esc(g.state) + '"><span class="stage__dot" aria-hidden="true"></span><span>' + esc(g.name) +
-          (g.state === "active" ? '<span class="tag">in progress</span>' : "") +
-          '<span class="visually-hidden"> (' + (g.state === "done" ? "finished" : g.state === "active" ? "in progress" : "not started") + ")</span>" +
+      var stages = x.stages || [];
+      var nDone = stages.filter(function (g) { return g.state === "done"; }).length;
+      var nAct = stages.filter(function (g) { return g.state === "active"; }).length;
+      var card = el("article", "exp" + (nAct ? " is-active" : ""));
+      var segs = stages.map(function (g) { return '<i class="is-' + esc(g.state) + '"></i>'; }).join("");
+      var count = nDone + " of " + stages.length + " stages finished" + (nAct ? ", " + nAct + " in progress" : "");
+      var st = stages.map(function (g) {
+        var state = g.state === "done" || g.state === "active" ? g.state : "todo";
+        return '<li class="stage is-' + state + '"><span class="stage__icon">' + ICON[state] + "</span><span>" + esc(g.name) +
+          (state === "active" ? '<span class="tag">in progress</span>' : "") +
+          '<span class="visually-hidden"> (' + WORD[state] + ")</span>" +
           (g.detail ? "<small>" + esc(g.detail) + "</small>" : "") + "</span></li>";
       }).join("");
-      card.innerHTML = '<div class="exp__top"><h3>' + esc(x.name) + '</h3><span class="exp__pct">' + esc(x.progress) + '%</span></div>' +
+      card.innerHTML = '<div class="exp__top"><h3>' + esc(x.name) + "</h3>" +
+        (x.badge ? '<span class="badge">' + esc(x.badge) + "</span>" : "") + "</div>" +
         '<p class="exp__what">' + esc(x.what) + "</p>" +
-        '<div class="meter" role="progressbar" aria-label="' + esc(x.name) + ' progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + esc(x.progress) + '"><span style="width:' + Number(x.progress) + '%"></span></div>' +
+        '<div class="segbar" role="img" aria-label="' + esc(count) + '">' + segs + "</div>" +
+        '<p class="segcount">' + esc(count) + "</p>" +
         '<ol class="stages">' + st + "</ol>" +
         (x.now ? '<p class="exp__now"><b>Now</b>' + esc(x.now) + "</p>" : "");
       box.appendChild(card);
     });
 
-    var tl = $("#timeline"); tl.innerHTML = "";
-    (s.next || []).forEach(function (n) {
-      var li = el("li", n.now ? "is-now" : "");
-      li.innerHTML = '<span class="when">' + esc(n.when) + "</span><h3>" + esc(n.title) + "</h3><p>" + esc(n.text) + "</p>";
-      tl.appendChild(li);
+    // ---- plan board: just finished / now / next / later ----
+    var COLS = [["done", "Just finished"], ["now", "Now"], ["next", "Next"], ["later", "Later"]];
+    var items = (s.next || []).map(function (n) {
+      return Object.assign({ status: n.status || (n.now ? "now" : "next") }, n);
+    });
+    var board = $("#board"); board.innerHTML = "";
+    COLS.forEach(function (c) {
+      var mine = items.filter(function (n) { return n.status === c[0]; });
+      if (!mine.length) return;
+      var col = el("section", "col-plan is-" + c[0]);
+      col.setAttribute("aria-label", c[1]);
+      col.innerHTML = '<h3 class="col-plan__head"><span>' + c[1] + '</span><span class="col-plan__n">' + mine.length + "</span></h3>" +
+        '<ol class="col-plan__list">' + mine.map(function (n) {
+          return '<li class="task"><span class="task__when">' + esc(n.when) + "</span><h4>" + esc(n.title) + "</h4><p>" + esc(n.text) + "</p></li>";
+        }).join("") + "</ol>";
+      board.appendChild(col);
     });
   }
   function load() {
