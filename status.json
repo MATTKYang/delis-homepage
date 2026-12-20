@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T11:59:05+00:00",
+ "updated": "2026-12-20T11:59:32+00:00",
  "overall": 100,
  "jobs": {
   "running": 0,
@@ -132,7 +132,7 @@
     {
      "name": "Rerun: test and comparison",
      "state": "done",
-     "detail": "3 of 3 data splits tested, then the five planned comparisons"
+     "detail": "3 of 3 data splits tested; the five planned comparisons run 20 Dec"
     }
    ]
   }
