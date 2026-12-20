@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T23:21:44+00:00",
+ "updated": "2026-12-20T23:36:30+00:00",
  "overall": 100,
  "jobs": {
   "running": 0,
@@ -10,7 +10,7 @@
    "id": "branch",
    "name": "Both-outcomes test",
    "what": "A check can come back two ways, and each answer needs a different next step. Does an agent need practice on both answers, or is more practice on one enough? 36 small agents learn from 300 conversations each; they differ only in the mix.",
-   "now": "Balance did not matter: with two examples of each answer, every mix got 91 to 100% right. Seeing each answer did: agents that never saw a timed-out request that needs re-sending checked the record, then acted as if it had gone through, and re-sent only 18 to 35% of the time. So, as the rule written on 20 Dec says, we drop the balance idea.",
+   "now": "Two examples of each answer were enough: every mix then got 91 to 100% right, so balance mattered little. Seeing each answer did matter: agents never shown a timed-out request that needs re-sending checked the record but did not send it again, and got it right only 18 to 35% of the time. The rule written on 20 Dec drops the balance idea, so there is no follow-up test.",
    "badge": "Finished 21 Dec",
    "progress": 100,
    "stages": [
@@ -37,7 +37,7 @@
     {
      "name": "Analysis and decision",
      "state": "done",
-     "detail": "balance idea dropped, as the rule says"
+     "detail": "balance idea dropped; no follow-up"
     }
    ],
    "mixes": {
