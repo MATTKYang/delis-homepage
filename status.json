@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T05:37:13+00:00",
+ "updated": "2026-12-20T06:15:35+00:00",
  "overall": 95,
  "jobs": {
   "running": 1,
@@ -140,12 +140,6 @@
  "next": [
   {
    "status": "done",
-   "when": "10 Dec",
-   "title": "Main test",
-   "text": "Passed its pre-registered check: starting practice at open details helps most where they are rarest."
-  },
-  {
-   "status": "done",
    "when": "15 Dec",
    "title": "Identity-system test",
    "text": "Big gain over an untrained agent on two sealed servers; not clearly better than training on one simulator."
@@ -163,28 +157,22 @@
    "text": "No training helped there, and starting every practice conversation at an open detail hurt."
   },
   {
+   "status": "done",
+   "when": "20 Dec",
+   "title": "Review items",
+   "text": "How often each agent checks and what that costs (ours checks about as often as the ideal policy), where our gain comes from, and a tighter paper draft."
+  },
+  {
    "status": "now",
-   "when": "19 to 21 Dec",
+   "when": "20 to 22 Dec",
    "title": "Shop test rerun",
-   "text": "Same test with our standard setting: half of the practice conversations start from the beginning. The rule was written down first."
+   "text": "Same test with our standard setting: half of the practice conversations start from the beginning. Models trained; testing now. The rule was written down first."
   },
   {
-   "status": "now",
-   "when": "December",
-   "title": "The cost of checking",
-   "text": "How often each agent checks before acting, and how many tool calls and words it spends. So far ours checks about as often as the ideal policy."
-  },
-  {
-   "status": "now",
-   "when": "December",
-   "title": "When our method helps",
-   "text": "Comparing the tests. Early sign: the gain over one simulator is largest when that simulator's teacher never checks."
-  },
-  {
-   "status": "now",
-   "when": "December",
-   "title": "A sharper write-up",
-   "text": "The core idea in one sentence, and evidence from 121 real API changes that open details matter in practice."
+   "status": "next",
+   "when": "Late December",
+   "title": "Final paper pass",
+   "text": "Add the rerun's result, then one more independent review of every number."
   },
   {
    "status": "next",
