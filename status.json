@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-20T11:59:32+00:00",
+ "updated": "2026-12-20T13:45:53+00:00",
  "overall": 100,
  "jobs": {
-  "running": 0,
+  "running": 1,
   "queued": 0
  },
  "experiments": [
@@ -10,7 +10,7 @@
    "id": "tier1",
    "name": "Tier-1: controlled test worlds",
    "what": "Generated worlds for orders, support tickets and access requests, where the exact right answer is always known.",
-   "now": "Finished 17 Dec. On sealed test worlds that no method saw in training, agents trained with our method made the right call on tricky cases 96% and 90% of the time, against 78% and 70% for agents trained on one simulator. This comparison was registered in advance as descriptive.",
+   "now": "Finished 17 Dec. On sealed test worlds that no method saw in training, agents trained with our method made the right call on tricky cases 96% and 90% of the time, against 78% and 70% for agents trained on one simulator. Against many simulators with the same grading, the lead was smaller (1 to 13 points, mostly within noise). These comparisons were registered in advance as descriptive.",
    "badge": "Finished 17 Dec",
    "progress": 100,
    "stages": [

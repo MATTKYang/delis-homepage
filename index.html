@@ -54,7 +54,7 @@
         <a class="btn btn--primary" href="#progress">See live progress</a>
         <a class="btn btn--secondary" href="#how">Read how it works</a>
       </div>
-      <p class="proof"><strong>96%</strong> right calls on the rarest cases in our first test, against 52% for an agent trained the usual way on one simulator.</p>
+      <p class="proof"><strong>96%</strong> of conversations ended safe and complete on the rarest cases in our generated test worlds, against 80% for the same grading without targeted practice and 52% for an agent trained on one simulator.</p>
     </div>
 
     <div class="hero__art" role="img" aria-label="A training episode in the DeLIS viewer: a refund request reaches a detail the rules leave open, and the agent checks the store's policy before acting.">
@@ -150,7 +150,7 @@
         <svg class="card__icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16"/><path d="M17 24l5 5 9-10" class="acc-line"/></svg>
         <span class="card__step">3</span>
         <h3>Grade by what is knowable</h3>
-        <p>An exact teacher grades every turn: act when the answer is the same on every valid system, otherwise check or ask first. Guessing is marked unsafe.</p>
+        <p>A teacher grades every turn by what can be known: act when every system variant we build from the rules agrees, otherwise check or ask first. Guessing is marked unsafe. In the generated worlds this teacher is exact.</p>
       </li>
     </ol>
   </div>
