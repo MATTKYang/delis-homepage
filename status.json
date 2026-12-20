@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-20T14:00:58+00:00",
+ "updated": "2026-12-20T14:10:23+00:00",
  "overall": 100,
  "jobs": {
   "running": 0,
-  "queued": 0
+  "queued": 6
  },
  "experiments": [
   {
@@ -163,10 +163,16 @@
    "text": "With our standard setting our method is level with the best agents again, 22 points above its first version."
   },
   {
+   "status": "done",
+   "when": "20 Dec",
+   "title": "Outside expert review",
+   "text": "We re-ran every check the reviewer proposed; all their numbers held. One example they built on did not hold in our logs, and the paper now says so."
+  },
+  {
    "status": "now",
-   "when": "December",
-   "title": "Final paper pass",
-   "text": "The rerun's result is in the paper draft; next, an independent check of every new number."
+   "when": "20 to 23 Dec",
+   "title": "Both-outcomes test",
+   "text": "Does practice need both outcomes of a check, not just more of one? 36 small agents trained on different mixes; the test and its pass rule were written down before any data existed."
   },
   {
    "status": "next",
