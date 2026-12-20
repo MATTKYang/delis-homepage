@@ -5,24 +5,35 @@
   var el = function (tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]; }); };
 
-  // ---- Chart 1: right calls on rare hinges (Tier-1, all six test worlds, rare = reach <= 3%) ----
-  var methods = [
+  // ---- horizontal bar charts (label above the bar; hover or focus shows a note) ----
+  function barChart(sel, rows, tableSel) {
+    var box = $(sel), tbody = tableSel ? $(tableSel + " tbody") : null;
+    rows.forEach(function (m) {
+      var b = el("div", "bar" + (m[3] ? " is-key" : ""));
+      b.tabIndex = 0;
+      b.setAttribute("aria-label", m[0] + ": " + m[1].toFixed(0) + "%");
+      b.innerHTML = '<span class="bar__label">' + esc(m[0]) + '</span><span class="bar__track"><span class="bar__fill" style="width:' + m[1] + '%"></span><span class="bar__val" style="left:' + m[1] + '%">' + m[1].toFixed(0) + '%</span></span><span class="tip" role="tooltip">' + esc(m[2]) + " " + m[1].toFixed(1) + "%.</span>";
+      box.appendChild(b);
+      if (tbody) { var tr = el("tr"); tr.innerHTML = "<td>" + esc(m[0]) + "</td><td>" + m[1].toFixed(1) + "%</td>"; tbody.appendChild(tr); }
+    });
+  }
+
+  // ---- Chart 1: right calls on rare hinges (generated worlds, all six, rare = reach <= 3%) ----
+  barChart("#chart-methods", [
     ["No training, rules in the prompt", 52.8, "The base model with the written rules in its instructions."],
     ["Trained on one simulator", 51.7, "Standard practice: learn from one simulator's behaviour."],
-    ["Normal starts, pass/fail filter", 72.8, "Many simulators, keep conversations that ended well."],
-    ["Normal starts, DeLIS grading", 80.2, "Many simulators, every turn graded by the exact teacher."],
-    ["Hinge restarts, pass/fail filter", 86.1, "Restart at open details, keep conversations that ended well."],
+    ["Normal starts, pass/fail filter", 72.8, "Many simulators; keep conversations that ended well."],
+    ["Normal starts, DeLIS grading", 80.2, "Many simulators; every turn graded by the exact teacher."],
+    ["Hinge restarts, pass/fail filter", 86.1, "Restart at open details; keep conversations that ended well."],
     ["DeLIS: hinge restarts + grading", 96.2, "Both ingredients together.", true]
-  ];
-  var bars = $("#chart-methods"), tbody = $("#table-methods tbody");
-  methods.forEach(function (m) {
-    var b = el("div", "bar" + (m[3] ? " is-key" : ""));
-    b.tabIndex = 0;
-    b.setAttribute("aria-label", m[0] + ": " + m[1] + "% right calls");
-    b.innerHTML = '<span class="bar__label">' + esc(m[0]) + '</span><span class="bar__track"><span class="bar__fill" style="width:' + m[1] + '%"></span><span class="bar__val" style="left:' + m[1] + '%">' + m[1].toFixed(0) + '%</span></span><span class="tip" role="tooltip">' + esc(m[2]) + " " + m[1].toFixed(1) + "% right calls.</span>";
-    bars.appendChild(b);
-    var tr = el("tr"); tr.innerHTML = "<td>" + esc(m[0]) + "</td><td>" + m[1].toFixed(1) + "%</td>"; tbody.appendChild(tr);
-  });
+  ], "#table-methods");
+
+  // ---- Chart 3: right on every system variant of a rare case at once (post hoc, same runs) ----
+  barChart("#chart-allpass", [
+    ["Trained on one simulator", 13.8, "Right on every variant of a rare case:"],
+    ["Normal starts, DeLIS grading", 58.7, "Right on every variant of a rare case:"],
+    ["DeLIS: hinge restarts + grading", 90.8, "Right on every variant of a rare case:", true]
+  ]);
 
   // ---- Chart 2: DeLIS gain over the best standard method, by rarity bin ----
   var gains = [["Common", "met in over 30% of conversations", 0.0, null], ["Uncommon", "3 to 25%", 3.2, null], ["Rare", "under 3%", 16.0, [9.1, 23.7]]];
@@ -31,7 +42,8 @@
     var c = el("div", "col"); c.tabIndex = 0;
     c.setAttribute("aria-label", g[0] + " hinges: gain " + g[2] + " points");
     var h = Math.max(g[2] / max * 100, 1);
-    var html = '<span class="col__val">+' + g[2].toFixed(g[2] ? 1 : 0) + '</span><span class="col__fill" style="height:' + h + '%"></span>';
+    var top = Math.max(h, g[3] ? g[3][1] / max * 100 : 0);     // value label sits above the bar and its interval
+    var html = '<span class="col__val" style="bottom:calc(' + top + '% + 8px)">+' + g[2].toFixed(g[2] ? 1 : 0) + '</span><span class="col__fill" style="height:' + h + '%"></span>';
     if (g[3]) html += '<span class="col__ci" style="bottom:' + (g[3][0] / max * 100) + '%;height:' + ((g[3][1] - g[3][0]) / max * 100) + '%"></span>';
     html += '<span class="tip" role="tooltip">' + esc(g[0]) + " hinges (" + esc(g[1]) + "): +" + g[2].toFixed(1) + " points" + (g[3] ? ", 95% interval " + g[3][0] + " to " + g[3][1] : "") + ".</span>";
     c.innerHTML = html; cols.appendChild(c);
@@ -82,15 +94,25 @@
     $("#jobs span").textContent = busy ? "On the cluster right now: " + (j.running || 0) + " running, " + (j.queued || 0) + " waiting in the queue."
       : "No jobs on the cluster right now.";
 
-    // ---- experiments: a segmented bar, one segment per stage ----
-    var box = $("#exps"); box.innerHTML = "";
+    // ---- experiments: a running one in full (stages, practice mixes), finished ones as compact links ----
+    var box = $("#exps"), dl = $("#done-list"); box.innerHTML = ""; dl.innerHTML = "";
+    var nFinished = 0;
     (s.experiments || []).forEach(function (x) {
       var stages = x.stages || [];
       var nDone = stages.filter(function (g) { return g.state === "done"; }).length;
       var nAct = stages.filter(function (g) { return g.state === "active"; }).length;
-      var card = el("article", "exp" + (nAct ? " is-active" : ""));
       var segs = stages.map(function (g) { return '<i class="is-' + esc(g.state) + '"></i>'; }).join("");
       var count = nDone + " of " + stages.length + " stages finished" + (nAct ? ", " + nAct + " in progress" : "");
+      if (stages.length && nDone === stages.length) {
+        nFinished++;
+        var li = el("li", "done-item");
+        li.innerHTML = '<a href="' + esc(x.link || "#results") + '"><span class="done-item__top"><h4>' + esc(x.name) + "</h4>" +
+          (x.badge ? '<span class="badge">' + esc(x.badge) + "</span>" : "") + "</span>" +
+          '<span class="segbar" role="img" aria-label="' + esc(count) + '">' + segs + "</span>" +
+          "<p>" + esc(count) + ' · <span>see the result</span></p></a>';
+        dl.appendChild(li);
+        return;
+      }
       var st = stages.map(function (g) {
         var state = g.state === "done" || g.state === "active" ? g.state : "todo";
         return '<li class="stage is-' + state + '"><span class="stage__icon">' + ICON[state] + "</span><span>" + esc(g.name) +
@@ -98,15 +120,31 @@
           '<span class="visually-hidden"> (' + WORD[state] + ")</span>" +
           (g.detail ? "<small>" + esc(g.detail) + "</small>" : "") + "</span></li>";
       }).join("");
+      var mix = "";
+      if (x.mixes && x.mixes.rows) {
+        var mx = x.mixes, top = 32;
+        mix = '<p class="mix-head">' + esc(mx.title) + "</p>" +
+          '<p class="mix-legend"><span><i class="a" aria-hidden="true"></i>' + esc(mx.a) + '</span><span><i class="b" aria-hidden="true"></i>' + esc(mx.b) + "</span></p>" +
+          '<ol class="mix">' + mx.rows.map(function (r) {
+            var label = r[1] + r[2] ? r[1] + " examples of the first answer, " + r[2] + " of the other" : "no examples of this check";
+            var track = r[1] + r[2] ? '<span class="mix__track" style="width:' + (((r[1] + r[2]) / top) * 62).toFixed(2) + '%">' +
+              (r[1] ? '<span class="mix__a" style="flex:' + r[1] + '"></span>' : "") + (r[2] ? '<span class="mix__b" style="flex:' + r[2] + '"></span>' : "") + "</span>" : "";
+            return '<li class="mix__row" tabindex="0" aria-label="' + esc(r[0] + ": " + label + (r[3] ? ", " + r[3] : "")) + '"><span>' + esc(r[0]) + "</span>" +
+              '<span class="mix__bar">' + track + (r[3] ? '<span class="mix__note">' + esc(r[3]) + "</span>" : "") + "</span>" +
+              '<span class="tip" role="tooltip">' + esc(label) + ".</span></li>";
+          }).join("") + "</ol>";
+      }
+      var card = el("article", "live");
       card.innerHTML = '<div class="exp__top"><h3>' + esc(x.name) + "</h3>" +
-        (x.badge ? '<span class="badge">' + esc(x.badge) + "</span>" : "") + "</div>" +
-        '<p class="exp__what">' + esc(x.what) + "</p>" +
+        (x.badge ? '<span class="badge is-run">' + esc(x.badge) + "</span>" : "") + "</div>" +
+        '<div class="live__main"><p class="exp__what">' + esc(x.what) + "</p>" +
         '<div class="segbar" role="img" aria-label="' + esc(count) + '">' + segs + "</div>" +
         '<p class="segcount">' + esc(count) + "</p>" +
-        '<ol class="stages">' + st + "</ol>" +
-        (x.now ? '<p class="exp__now"><b>Now</b>' + esc(x.now) + "</p>" : "");
+        '<ol class="stages">' + st + "</ol></div>" +
+        '<div class="live__side">' + mix + (x.now ? '<p class="exp__now"><b>' + esc(x.now_label || "Now") + "</b>" + esc(x.now) + "</p>" : "") + "</div>";
       box.appendChild(card);
     });
+    $("#done-exps").hidden = !nFinished;
 
     // ---- plan board: just finished / now / next / later ----
     var COLS = [["done", "Just finished"], ["now", "Now"], ["next", "Next"], ["later", "Later"]];

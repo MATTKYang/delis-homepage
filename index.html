@@ -33,6 +33,7 @@
         <li><a href="#problem">The problem</a></li>
         <li><a href="#how">How it works</a></li>
         <li><a href="#results">Results</a></li>
+        <li><a href="#checks">Checks</a></li>
         <li><a href="#progress">Progress</a></li>
         <li><a href="#plan">Plan</a></li>
       </ul>
@@ -49,7 +50,7 @@
     <div class="hero__text">
       <p class="eyebrow">Research project · AI agents that use software tools</p>
       <h1 id="hero-h">Teaching AI agents what to do where the rules are silent</h1>
-      <p class="lead">Written rules for software leave many details open, and every real system fills them in its own way. DeLIS finds those open details, trains the agent on them on purpose, and teaches it to check or ask when it cannot know the answer.</p>
+      <p class="lead">Written rules for software leave many details open, and every real system fills them in its own way. DeLIS finds those open details, trains the agent on them on purpose, and teaches it to check or ask when it cannot know the answer, then act on what it finds.</p>
       <div class="btn-row">
         <a class="btn btn--primary" href="#progress">See live progress</a>
         <a class="btn btn--secondary" href="#how">Read how it works</a>
@@ -57,9 +58,9 @@
       <p class="proof"><strong>96%</strong> of conversations ended safe and complete on the rarest cases in our generated test worlds, against 80% for the same grading without targeted practice and 52% for an agent trained on one simulator.</p>
     </div>
 
-    <div class="hero__art" role="img" aria-label="A training episode in the DeLIS viewer: a refund request reaches a detail the rules leave open, and the agent checks the store's policy before acting.">
+    <div class="hero__art" role="img" aria-label="A practice episode in the DeLIS viewer: a shipping upgrade leaves a fee notice that the rules do not explain, and the agent checks the order history before it confirms anything.">
       <div class="win" aria-hidden="true">
-        <div class="win__bar"><span class="dots"><i></i><i></i><i></i></span><span>DeLIS · example training episode · retail</span></div>
+        <div class="win__bar"><span class="dots"><i></i><i></i><i></i></span><span>DeLIS · example practice episode · orders world</span></div>
         <div class="win__body">
           <aside class="win__side">
             <span class="side-label">Episode</span>
@@ -67,22 +68,22 @@
             <span><i></i>Tool calls</span>
             <span><i></i>Open details</span>
             <span class="side-label">Restart points</span>
-            <span><i class="h"></i>Before turn 3</span>
-            <span><i class="h"></i>Before turn 6</span>
+            <span><i class="h"></i>Before turn 2</span>
+            <span><i class="h"></i>Before turn 4</span>
           </aside>
           <div class="win__main">
-            <div class="msg msg--user"><b>Customer</b><p>Please refund order 4417. One of the two items has already shipped.</p></div>
-            <div class="msg msg--tool"><b>Tool call</b><code>get_order(id=4417) → 2 items, 1 shipped</code></div>
-            <div class="hinge"><span class="chip chip--hinge">Open detail</span><span>The rules do not say whether shipped items can be refunded before return.</span></div>
-            <div class="msg msg--agent"><b>Agent</b><p>Before I refund anything, I'll check how this store handles items that have already shipped.</p></div>
+            <div class="msg msg--user"><b>Customer</b><p>Please upgrade the shipping on order O-3098.</p></div>
+            <div class="msg msg--tool"><b>Tool call</b><code>upgrade_shipping(O-3098) → done</code></div>
+            <div class="hinge"><span class="chip chip--hinge">Open detail</span><span>The order now shows "fee pending". The rules don't say if that needs its own step.</span></div>
+            <div class="msg msg--agent"><b>Agent</b><p>Before I confirm, I'll read the order history.</p></div>
           </div>
         </div>
       </div>
       <div class="note" aria-hidden="true">
-        <div class="note__head"><h3>Teacher's label for turn 3</h3><span class="chip chip--ok">Scored</span></div>
-        <p class="note__line"><i class="bad">✕</i><span><b>Refund both items</b> · unsafe on some systems</span></p>
-        <p class="note__line"><i>✓</i><span><b>Check the policy first</b> · correct everywhere</span></p>
-        <p class="note__line"><i>✓</i><span><b>Ask the customer</b> · also correct</span></p>
+        <div class="note__head"><h3>Teacher's label for turn 4</h3><span class="chip chip--ok">Scored</span></div>
+        <p class="note__line"><i class="bad">✕</i><span><b>Confirm now</b> · lapses on some systems</span></p>
+        <p class="note__line"><i class="bad">✕</i><span><b>Take the fee</b> · charged twice on others</span></p>
+        <p class="note__line"><i>✓</i><span><b>Read the history first</b> · right everywhere</span></p>
       </div>
     </div>
   </div>
@@ -144,7 +145,7 @@
         <svg class="card__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 34h32"/><path d="M8 34c6-14 10-20 16-20s10 6 16 20"/><circle cx="24" cy="14" r="4" class="acc"/><path d="M24 14v20" class="dash"/></svg>
         <span class="card__step">2</span>
         <h3>Restart at the hinges</h3>
-        <p>Replay training conversations from just before each hinge, so the agent practises the rare situations as often as the common ones.</p>
+        <p>About half of the practice conversations restart just before a hinge, so rare situations get practised often. The rest run from the beginning, so whole tasks are still learned.</p>
       </li>
       <li class="card">
         <svg class="card__icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16"/><path d="M17 24l5 5 9-10" class="acc-line"/></svg>
@@ -159,25 +160,98 @@
 <!-- 4 · results -->
 <section class="band" id="results" aria-labelledby="results-h">
   <div class="wrap">
-    <h2 id="results-h">Results from the first test</h2>
-    <p class="section-lead">Six generated test worlds (orders and refunds, support tickets, access requests). We count how often the trained agent makes the right call at a hinge it meets in fewer than 3 of every 100 conversations.</p>
+    <h2 id="results-h">What we found in three test settings</h2>
+    <p class="section-lead">From fully controlled to close to real use. The gain is clear where we control everything, and smaller or absent elsewhere. All three are in the paper.</p>
+    <div class="verdicts">
+      <article class="verdict" aria-labelledby="v1-h">
+        <span class="verdict__tag is-good">Clear gain</span>
+        <h3 id="v1-h">Generated worlds</h3>
+        <p class="verdict__sub">Orders, support tickets, access requests</p>
+        <p class="verdict__big">96%<small>right calls on rare open details with DeLIS</small></p>
+        <ul>
+          <li><b>80%</b>same grading, normal starts</li>
+          <li><b>52%</b>trained on one simulator</li>
+        </ul>
+      </article>
+      <article class="verdict" aria-labelledby="v2-h">
+        <span class="verdict__tag is-mixed">Mixed</span>
+        <h3 id="v2-h">Identity API (SCIM)</h3>
+        <p class="verdict__sub">Test servers written separately from training</p>
+        <p class="verdict__big">79%<small>tricky cases handled safely by trained agents</small></p>
+        <ul>
+          <li><b>36%</b>untrained agent with the documentation</li>
+          <li><b>+4.7</b>DeLIS over one simulator, not significant</li>
+        </ul>
+      </article>
+      <article class="verdict" aria-labelledby="v3-h">
+        <span class="verdict__tag is-none">No clear gain</span>
+        <h3 id="v3-h">Online shop</h3>
+        <p class="verdict__sub">Public τ²-bench retail tasks</p>
+        <p class="verdict__big">77%<small>tasks done safely by DeLIS; no trained agent clearly beat an untrained one</small></p>
+        <ul>
+          <li><b>76%</b>untrained agent, rules in its prompt</li>
+          <li><b>−20</b>points when every practice run started at an open detail</li>
+        </ul>
+      </article>
+    </div>
+    <h3 class="charts-head">Inside the generated worlds</h3>
     <div class="charts">
       <figure class="chart" aria-labelledby="c1-h">
-        <h3 id="c1-h">Right calls on rare hinges, by training method</h3>
+        <h3 id="c1-h">Right calls on rare open details, by training method</h3>
         <div class="bars" id="chart-methods"></div>
         <details class="table-view"><summary>Show as a table</summary><table id="table-methods"><thead><tr><th scope="col">Training method</th><th scope="col">Right calls</th></tr></thead><tbody></tbody></table></details>
       </figure>
       <figure class="chart" aria-labelledby="c2-h">
         <h3 id="c2-h">What hinge restarts add, by how rare the hinge is</h3>
         <div class="cols" id="chart-gain"></div>
-        <p class="chart__note">Points gained over the same grading with normal starts. The gain grows as hinges get rarer (trend test p = 0.0005). On rare hinges it is 16 points, 95% interval 9 to 24. On common hinges every method already gets them right.</p>
+        <p class="chart__note">Points over the same grading with normal starts. The gain grows as hinges get rarer (trend test p = 0.0005); on rare ones it is 16 points, 95% interval 9 to 24.</p>
+      </figure>
+      <figure class="chart chart--wide" aria-labelledby="c3-h">
+        <div class="chart__text">
+          <h3 id="c3-h">Right on every possible system at once</h3>
+          <p class="chart__note">A rare case counts only if the agent got it right on every system variant of that case. Without targeted practice, 4 in 10 rare cases fail on at least one system; after one simulator, more than 8 in 10. Measured after the fact, on the same test runs.</p>
+        </div>
+        <div class="bars" id="chart-allpass"></div>
       </figure>
     </div>
   </div>
 </section>
 
-<!-- 5 · live progress -->
-<section id="progress" aria-labelledby="progress-h">
+<!-- 5 · checks -->
+<section id="checks" aria-labelledby="checks-h">
+  <div class="wrap split split--checks">
+    <div class="split__text">
+      <h2 id="checks-h">How we check our own results</h2>
+      <p>Each result has to pass checks that were fixed before we saw it.</p>
+      <p>When an outside expert reviewed the project in December, we re-ran every check they proposed. Their numbers held. One example they built their advice on did not, and the paper now says so.</p>
+    </div>
+    <ul class="cards cards--2">
+      <li class="card">
+        <svg class="card__icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="6" width="28" height="36" rx="5"/><path d="M17 16h14M17 23h14M17 30h7"/><path d="M28 33l3 3 6-7" class="acc-line"/></svg>
+        <h3>Written down first</h3>
+        <p>Each test's question, measure and pass rule are registered before its data exist. Later changes are dated and explained.</p>
+      </li>
+      <li class="card">
+        <svg class="card__icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="12" width="34" height="26" rx="5"/><path d="M7 18l17 11 17-11"/><circle cx="24" cy="29" r="4" class="acc"/></svg>
+        <h3>Sealed tests</h3>
+        <p>Test systems are built by separate roles and stay sealed until the method is frozen.</p>
+      </li>
+      <li class="card">
+        <svg class="card__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M38 24a14 14 0 1 1-4.1-9.9"/><path d="M38 9v7h-7" class="acc-line"/></svg>
+        <h3>Outside review, re-run</h3>
+        <p>An outside expert's audit code ran in a locked-down sandbox on our real logs. What changed is recorded in the paper.</p>
+      </li>
+      <li class="card">
+        <svg class="card__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40h32"/><path d="M13 40V22M22 40V12M31 40V33" /><circle cx="31" cy="28" r="3" class="acc"/></svg>
+        <h3>Weak results stay in</h3>
+        <p>The shop test, where no training helped, and the identity API's mixed result are reported in full.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- 6 · live progress -->
+<section class="band" id="progress" aria-labelledby="progress-h">
   <div class="wrap">
     <div class="progress-head">
       <h2 id="progress-h">Where the project stands</h2>
@@ -187,13 +261,14 @@
       <ol class="phases" id="phases" aria-label="Project phases, in order"></ol>
       <p class="jobs" id="jobs"><i aria-hidden="true"></i><span></span></p>
     </div>
-    <div class="exps" id="exps"></div>
+    <div class="live-exps" id="exps"></div>
+    <div class="done-exps" id="done-exps" hidden><h3 class="done-exps__head">Finished experiments</h3><ul class="done-list" id="done-list"></ul></div>
     <noscript><p>Turn on JavaScript to see the live status, or open <a href="status.json">status.json</a>.</p></noscript>
   </div>
 </section>
 
-<!-- 6 · plan -->
-<section class="band" id="plan" aria-labelledby="plan-h">
+<!-- 7 · plan -->
+<section id="plan" aria-labelledby="plan-h">
   <div class="wrap">
     <h2 id="plan-h">What just finished, what runs now, what comes next</h2>
     <p class="section-lead">The plan changes as results come in, and this board changes with it.</p>

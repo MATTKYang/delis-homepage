@@ -1,14 +1,93 @@
 {
- "updated": "2026-12-20T15:40:43+00:00",
- "overall": 100,
+ "updated": "2026-12-20T16:12:48+00:00",
+ "overall": 86,
  "jobs": {
   "running": 2,
   "queued": 4
  },
  "experiments": [
   {
+   "id": "branch",
+   "name": "Both-outcomes test",
+   "what": "A check can come back two ways, and each answer needs a different next step. Does an agent need practice on both answers, or is more practice on one enough? 36 small agents learn from 300 conversations each; they differ only in the mix.",
+   "now": "The question and its pass rule were written down on 20 Dec, before any data. If balanced mixes beat lopsided ones and the agents' mistakes switch sides with the mix, this becomes a main result of the paper. If nothing changes, we drop the idea.",
+   "badge": "Running",
+   "progress": 43,
+   "stages": [
+    {
+     "name": "Question and pass rule written down",
+     "state": "done",
+     "detail": "20 Dec, before any data"
+    },
+    {
+     "name": "Practice data",
+     "state": "done",
+     "detail": "6 mixes, 2 worlds, 3 repeats"
+    },
+    {
+     "name": "Training",
+     "state": "active",
+     "detail": "6 of 36 agents trained"
+    },
+    {
+     "name": "Testing",
+     "state": "todo",
+     "detail": "0 of 14,400 test conversations"
+    },
+    {
+     "name": "Analysis and decision",
+     "state": "todo",
+     "detail": "the rule written on 20 Dec decides"
+    }
+   ],
+   "mixes": {
+    "title": "Practice examples per check, by answer",
+    "a": "One answer (“step required”)",
+    "b": "The other (“no action needed”)",
+    "rows": [
+     [
+      "None",
+      0,
+      0,
+      "the control"
+     ],
+     [
+      "32 / 0",
+      32,
+      0,
+      ""
+     ],
+     [
+      "30 / 2",
+      30,
+      2,
+      ""
+     ],
+     [
+      "16 / 16",
+      16,
+      16,
+      "balanced"
+     ],
+     [
+      "2 / 30",
+      2,
+      30,
+      ""
+     ],
+     [
+      "4 / 4",
+      4,
+      4,
+      "balanced, only 8"
+     ]
+    ]
+   },
+   "now_label": "Pass rule"
+  },
+  {
    "id": "tier1",
-   "name": "Tier-1: controlled test worlds",
+   "name": "Generated worlds",
    "what": "Generated worlds for orders, support tickets and access requests, where the exact right answer is always known.",
    "now": "Finished 17 Dec. On sealed test worlds that no method saw in training, agents trained with our method made the right call on tricky cases 96% and 90% of the time, against 78% and 70% for agents trained on one simulator. Against many simulators with the same grading, the lead was smaller (1 to 13 points, mostly within noise). These comparisons were registered in advance as descriptive.",
    "badge": "Finished 17 Dec",
@@ -39,7 +118,8 @@
      "state": "done",
      "detail": "pre-registered descriptive analysis run 17 Dec"
     }
-   ]
+   ],
+   "link": "#results"
   },
   {
    "id": "scim",
@@ -84,11 +164,12 @@
      "state": "done",
      "detail": "pre-registered analysis run 15 Dec; mixed result"
     }
-   ]
+   ],
+   "link": "#results"
   },
   {
    "id": "retail",
-   "name": "Customer service (retail)",
+   "name": "Online shop (retail)",
    "what": "A customer-service agent for an online store talks to a simulated customer, on the public τ²-bench retail tasks.",
    "now": "Finished 20 Dec. Our method's first version here started every practice conversation at a tricky moment and scored about 20 points lower. Rerun with our standard setting, where half start from the beginning, it is level with the best agents again (77% against 76%). No training clearly beat an untrained agent here.",
    "badge": "Finished 20 Dec",
@@ -134,16 +215,11 @@
      "state": "done",
      "detail": "3 of 3 data splits tested; the five planned comparisons run 20 Dec"
     }
-   ]
+   ],
+   "link": "#results"
   }
  ],
  "next": [
-  {
-   "status": "done",
-   "when": "17 Dec",
-   "title": "Sealed test worlds",
-   "text": "18 to 20 points above training on one simulator, on worlds no method saw in training."
-  },
   {
    "status": "done",
    "when": "18 Dec",
@@ -176,9 +252,15 @@
   },
   {
    "status": "next",
-   "when": "January",
+   "when": "Late Dec",
+   "title": "Decide the paper's main claim",
+   "text": "If the both-outcomes test passes, we test a training rule that fills in whichever answer is missing. If it fails, the paper keeps its current claim."
+  },
+  {
+   "status": "next",
+   "when": "14 and 22 Jan",
    "title": "Paper submission",
-   "text": "All results in one paper, with review rounds before it goes out."
+   "text": "Abstract on 14 Jan, full paper on 22 Jan, after review rounds."
   },
   {
    "status": "later",
@@ -199,13 +281,13 @@
    "state": "done"
   },
   {
-   "name": "Review and extra checks",
-   "when": "From 19 Dec",
+   "name": "Review and one more test",
+   "when": "19 to 30 Dec",
    "state": "active"
   },
   {
    "name": "Paper submission",
-   "when": "January",
+   "when": "14 and 22 Jan",
    "state": "todo"
   },
   {
