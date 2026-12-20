@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-20T17:43:15+00:00",
- "overall": 88,
+ "updated": "2026-12-20T17:58:19+00:00",
+ "overall": 89,
  "jobs": {
   "running": 2,
   "queued": 2
@@ -12,7 +12,7 @@
    "what": "A check can come back two ways, and each answer needs a different next step. Does an agent need practice on both answers, or is more practice on one enough? 36 small agents learn from 300 conversations each; they differ only in the mix.",
    "now": "The question and its pass rule were written down on 20 Dec, before any data. If balanced mixes beat lopsided ones and the agents' mistakes switch sides with the mix, this becomes a main result of the paper. If nothing changes, we drop the idea.",
    "badge": "Running",
-   "progress": 54,
+   "progress": 55,
    "stages": [
     {
      "name": "Question and pass rule written down",
@@ -27,7 +27,7 @@
     {
      "name": "Training",
      "state": "active",
-     "detail": "13 of 36 agents trained"
+     "detail": "15 of 36 agents trained"
     },
     {
      "name": "Testing",
