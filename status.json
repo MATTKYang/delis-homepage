@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T06:15:35+00:00",
+ "updated": "2026-12-20T06:16:01+00:00",
  "overall": 95,
  "jobs": {
   "running": 1,
@@ -166,7 +166,7 @@
    "status": "now",
    "when": "20 to 22 Dec",
    "title": "Shop test rerun",
-   "text": "Same test with our standard setting: half of the practice conversations start from the beginning. Models trained; testing now. The rule was written down first."
+   "text": "Same test with our standard setting: half of the practice conversations start from the beginning. Six models train, then each is tested; the rule was written down first."
   },
   {
    "status": "next",
