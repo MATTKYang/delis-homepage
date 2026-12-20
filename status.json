@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T22:59:36+00:00",
+ "updated": "2026-12-20T23:21:44+00:00",
  "overall": 100,
  "jobs": {
   "running": 0,
@@ -10,8 +10,8 @@
    "id": "branch",
    "name": "Both-outcomes test",
    "what": "A check can come back two ways, and each answer needs a different next step. Does an agent need practice on both answers, or is more practice on one enough? 36 small agents learn from 300 conversations each; they differ only in the mix.",
-   "now": "The question and its pass rule were written down on 20 Dec, before any data. If balanced mixes beat lopsided ones and the agents' mistakes switch sides with the mix, this becomes a main result of the paper. If nothing changes, we drop the idea.",
-   "badge": "Running",
+   "now": "Balance did not matter: with two examples of each answer, every mix got 91 to 100% right. Seeing each answer did: agents that never saw a timed-out request that needs re-sending checked the record, then acted as if it had gone through, and re-sent only 18 to 35% of the time. So, as the rule written on 20 Dec says, we drop the balance idea.",
+   "badge": "Finished 21 Dec",
    "progress": 100,
    "stages": [
     {
@@ -37,7 +37,7 @@
     {
      "name": "Analysis and decision",
      "state": "done",
-     "detail": "the rule written on 20 Dec decides"
+     "detail": "balance idea dropped, as the rule says"
     }
    ],
    "mixes": {
@@ -83,7 +83,8 @@
      ]
     ]
    },
-   "now_label": "Pass rule"
+   "now_label": "Result",
+   "feature": true
   },
   {
    "id": "tier1",
@@ -222,12 +223,6 @@
  "next": [
   {
    "status": "done",
-   "when": "18 Dec",
-   "title": "Shop test",
-   "text": "No training helped there, and starting every practice conversation at an open detail hurt."
-  },
-  {
-   "status": "done",
    "when": "20 Dec",
    "title": "Review items",
    "text": "How often each agent checks and what that costs (ours checks about as often as the ideal policy), where our gain comes from, and a tighter paper draft."
@@ -245,16 +240,16 @@
    "text": "We re-ran every check the reviewer proposed; all their numbers held. One example they built on did not hold in our logs, and the paper now says so."
   },
   {
-   "status": "now",
-   "when": "20 to 23 Dec",
+   "status": "done",
+   "when": "21 Dec",
    "title": "Both-outcomes test",
-   "text": "Does practice need both outcomes of a check, not just more of one? 36 small agents trained on different mixes; the test and its pass rule were written down before any data existed."
+   "text": "Two examples of each answer were enough, whatever the mix. Agents never shown a timeout that needs a re-send mostly got it wrong. The paper keeps its main claim and reports this test."
   },
   {
-   "status": "next",
+   "status": "now",
    "when": "Late Dec",
-   "title": "Decide the paper's main claim",
-   "text": "If the both-outcomes test passes, we test a training rule that fills in whichever answer is missing. If it fails, the paper keeps its current claim."
+   "title": "Final paper checks",
+   "text": "An independent review of the whole paper, and a check of every reference before it is cited."
   },
   {
    "status": "next",

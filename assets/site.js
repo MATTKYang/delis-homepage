@@ -103,7 +103,8 @@
       var nAct = stages.filter(function (g) { return g.state === "active"; }).length;
       var segs = stages.map(function (g) { return '<i class="is-' + esc(g.state) + '"></i>'; }).join("");
       var count = nDone + " of " + stages.length + " stages finished" + (nAct ? ", " + nAct + " in progress" : "");
-      if (stages.length && nDone === stages.length) {
+      var allDone = stages.length && nDone === stages.length;
+      if (allDone && !x.feature) {
         nFinished++;
         var li = el("li", "done-item");
         li.innerHTML = '<a href="' + esc(x.link || "#results") + '"><span class="done-item__top"><h4>' + esc(x.name) + "</h4>" +
@@ -134,9 +135,9 @@
               '<span class="tip" role="tooltip">' + esc(label) + ".</span></li>";
           }).join("") + "</ol>";
       }
-      var card = el("article", "live");
+      var card = el("article", "live" + (allDone ? " is-done" : ""));
       card.innerHTML = '<div class="exp__top"><h3>' + esc(x.name) + "</h3>" +
-        (x.badge ? '<span class="badge is-run">' + esc(x.badge) + "</span>" : "") + "</div>" +
+        (x.badge ? '<span class="badge' + (allDone ? "" : " is-run") + '">' + esc(x.badge) + "</span>" : "") + "</div>" +
         '<div class="live__main"><p class="exp__what">' + esc(x.what) + "</p>" +
         '<div class="segbar" role="img" aria-label="' + esc(count) + '">' + segs + "</div>" +
         '<p class="segcount">' + esc(count) + "</p>" +

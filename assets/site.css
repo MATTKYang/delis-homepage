@@ -251,6 +251,7 @@ main > section > .wrap { width: var(--wrap); }
 /* progress: the running experiment in full, finished ones compact */
 .live-exps { display: grid; gap: 20px; }
 .live { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 20px 40px; background: var(--p-bg); border: 1px solid rgb(224 168 79 / .45); border-radius: var(--r-l); padding: 28px; }
+.live.is-done { border-color: rgb(111 174 106 / .45); }
 .live .exp__top { grid-column: 1 / -1; }
 .live__main, .live__side { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 .live .exp__now { margin-top: 0; }
@@ -272,7 +273,7 @@ main > section > .wrap { width: var(--wrap); }
 .mix__row:hover .tip, .mix__row:focus-within .tip, .mix__row:focus .tip { opacity: 1; transform: none; }
 .done-exps { margin-top: 28px; }
 .done-exps__head { font: 500 13px/1 var(--font-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--p-muted); margin: 0 0 14px; }
-.done-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.done-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
 .done-item a { display: grid; gap: 10px; height: 100%; background: var(--p-bg); border: 1px solid var(--p-line); border-radius: var(--r-m); padding: 16px 18px; text-decoration: none; transition: transform .2s var(--ease), border-color .2s var(--ease); }
 .done-item a:hover { transform: translateY(-2px); border-color: #4d5a4c; }
 .done-item__top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
