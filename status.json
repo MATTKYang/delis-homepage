@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-20T06:16:01+00:00",
- "overall": 95,
+ "updated": "2026-12-20T06:31:05+00:00",
+ "overall": 96,
  "jobs": {
-  "running": 1,
-  "queued": 2
+  "running": 2,
+  "queued": 0
  },
  "experiments": [
   {
@@ -92,7 +92,7 @@
    "what": "A customer-service agent for an online store talks to a simulated customer, on the public τ²-bench retail tasks.",
    "now": "Finished 18 Dec: no training helped here. Our version started every practice conversation at a tricky moment and scored about 20 points lower. Now rerunning it with our standard setting, where half start from the beginning; the rule was written down before the rerun began.",
    "badge": "Rerun in progress",
-   "progress": 85,
+   "progress": 88,
    "stages": [
     {
      "name": "Design",
@@ -126,8 +126,8 @@
     },
     {
      "name": "Rerun: training",
-     "state": "active",
-     "detail": "5 of 6 models trained"
+     "state": "done",
+     "detail": "6 of 6 models trained"
     },
     {
      "name": "Rerun: test and comparison",
