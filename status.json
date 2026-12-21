@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T08:02:16+00:00",
+ "updated": "2026-12-21T08:31:41+00:00",
  "overall": 100,
  "jobs": {
   "running": 0,
@@ -315,6 +315,12 @@
    "when": "21 Dec",
    "title": "Transfer test",
    "text": "Practising one step did not teach its sibling, in any of three repeats. Each rare step needs its own practice."
+  },
+  {
+   "status": "done",
+   "when": "21 Dec",
+   "title": "Audit of our own results",
+   "text": "We re-checked every training budget and the strongest-looking comparison. The gains did not come from more training data. The single-simulator drop comes from that baseline's all-knowing teacher, not from simulators as such, and the paper will say so."
   },
   {
    "status": "next",
