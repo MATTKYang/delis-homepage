@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-21T05:08:45+00:00",
- "overall": 91,
+ "updated": "2026-12-21T05:23:50+00:00",
+ "overall": 92,
  "jobs": {
   "running": 1,
   "queued": 0
@@ -12,7 +12,7 @@
    "what": "Some equally rare situations gain a lot from DeLIS and others nothing. One reason may be that practising one step teaches a similar step for free. Small agents get the same 300 practice conversations except 8: in those 8 they practise one step, the other, or neither. Then we test both steps.",
    "now": "Stage 1: the control agent got neither step right in any of its 256 test conversations, so there is room to learn. Stage 2: two agents, each practising one step, are training now.",
    "badge": "Running",
-   "progress": 53,
+   "progress": 60,
    "stages": [
     {
      "name": "Question and pass rule written down",
@@ -27,7 +27,7 @@
     {
      "name": "Training",
      "state": "active",
-     "detail": "1 of 3 agents trained so far"
+     "detail": "2 of 3 agents trained so far"
     },
     {
      "name": "Testing",
