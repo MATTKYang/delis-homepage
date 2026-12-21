@@ -123,11 +123,11 @@
       }).join("");
       var mix = "";
       if (x.mixes && x.mixes.rows) {
-        var mx = x.mixes, top = 32;
+        var mx = x.mixes, top = mx.top || 32;
         mix = '<p class="mix-head">' + esc(mx.title) + "</p>" +
           '<p class="mix-legend"><span><i class="a" aria-hidden="true"></i>' + esc(mx.a) + '</span><span><i class="b" aria-hidden="true"></i>' + esc(mx.b) + "</span></p>" +
           '<ol class="mix">' + mx.rows.map(function (r) {
-            var label = r[1] + r[2] ? r[1] + " examples of the first answer, " + r[2] + " of the other" : "no examples of this check";
+            var label = r[1] + r[2] ? r[1] + " " + (mx.sa || "examples of the first answer") + ", " + r[2] + " " + (mx.sb || "of the other") : (mx.none || "no examples of this check");
             var track = r[1] + r[2] ? '<span class="mix__track" style="width:' + (((r[1] + r[2]) / top) * 62).toFixed(2) + '%">' +
               (r[1] ? '<span class="mix__a" style="flex:' + r[1] + '"></span>' : "") + (r[2] ? '<span class="mix__b" style="flex:' + r[2] + '"></span>' : "") + "</span>" : "";
             return '<li class="mix__row" tabindex="0" aria-label="' + esc(r[0] + ": " + label + (r[3] ? ", " + r[3] : "")) + '"><span>' + esc(r[0]) + "</span>" +

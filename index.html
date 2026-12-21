@@ -204,7 +204,7 @@
       <figure class="chart" aria-labelledby="c2-h">
         <h3 id="c2-h">What hinge restarts add, by how rare the hinge is</h3>
         <div class="cols" id="chart-gain"></div>
-        <p class="chart__note">Points over the same grading with normal starts. The gain grows as hinges get rarer (trend test p = 0.0005); on rare ones it is 16 points, 95% interval 9 to 24.</p>
+        <p class="chart__note">Points over the same grading with normal starts. The gain is larger on rarer hinges (trend test p = 0.0005) and sits where normal practice almost never shows the step; on rare ones it is 16 points, 95% interval 9 to 24.</p>
       </figure>
       <figure class="chart chart--wide" aria-labelledby="c3-h">
         <div class="chart__text">
@@ -223,7 +223,7 @@
     <div class="split__text">
       <h2 id="checks-h">How we check our own results</h2>
       <p>Each result has to pass checks that were fixed before we saw it.</p>
-      <p>When an outside expert reviewed the project in December, we re-ran every check they proposed. Their numbers held. One example they built their advice on did not, and the paper now says so.</p>
+      <p>Two outside experts reviewed the project in December. We recomputed every number they reported from our raw logs, and both sets held. One example the first review built on did not, and the paper now says so.</p>
     </div>
     <ul class="cards cards--2">
       <li class="card">
@@ -238,13 +238,23 @@
       </li>
       <li class="card">
         <svg class="card__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M38 24a14 14 0 1 1-4.1-9.9"/><path d="M38 9v7h-7" class="acc-line"/></svg>
-        <h3>Outside review, re-run</h3>
-        <p>An outside expert's audit code ran in a locked-down sandbox on our real logs. What changed is recorded in the paper.</p>
+        <h3>Outside reviews, recomputed</h3>
+        <p>Reviewers' numbers are recomputed from our own logs. Code from outside runs only in a locked-down sandbox. What changed is recorded in the paper.</p>
       </li>
       <li class="card">
         <svg class="card__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40h32"/><path d="M13 40V22M22 40V12M31 40V33" /><circle cx="31" cy="28" r="3" class="acc"/></svg>
         <h3>Weak results stay in</h3>
         <p>The shop test, where no training helped, and the identity API's mixed result are reported in full.</p>
+      </li>
+      <li class="card">
+        <svg class="card__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M5 24s7-12 19-12 19 12 19 12-7 12-19 12S5 24 5 24z"/><circle cx="24" cy="24" r="5" class="acc"/></svg>
+        <h3>Looked before it acted</h3>
+        <p>A right answer can be luck. We re-read every test conversation and count it only if the agent read the evidence first and then acted on it. For DeLIS agents the two counts almost always agree.</p>
+      </li>
+      <li class="card">
+        <svg class="card__icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="7" width="30" height="34" rx="5"/><path d="M16 17h16M16 24h16M16 31h9"/><path d="M30 30l6 6M36 30l-6 6" class="acc-line"/></svg>
+        <h3>Tests a script could pass</h3>
+        <p>Some tests can be passed by doing the same safe thing every time. We find them and score them apart. DeLIS gains as much on those as on tests that need a look first.</p>
       </li>
     </ul>
   </div>

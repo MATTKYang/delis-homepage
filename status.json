@@ -1,11 +1,82 @@
 {
- "updated": "2026-12-21T04:52:24+00:00",
- "overall": 100,
+ "updated": "2026-12-21T05:08:45+00:00",
+ "overall": 91,
  "jobs": {
   "running": 1,
   "queued": 0
  },
  "experiments": [
+  {
+   "id": "transfer",
+   "name": "Does one step teach another?",
+   "what": "Some equally rare situations gain a lot from DeLIS and others nothing. One reason may be that practising one step teaches a similar step for free. Small agents get the same 300 practice conversations except 8: in those 8 they practise one step, the other, or neither. Then we test both steps.",
+   "now": "Stage 1: the control agent got neither step right in any of its 256 test conversations, so there is room to learn. Stage 2: two agents, each practising one step, are training now.",
+   "badge": "Running",
+   "progress": 53,
+   "stages": [
+    {
+     "name": "Question and pass rule written down",
+     "state": "done",
+     "detail": "21 Dec, before any data"
+    },
+    {
+     "name": "Practice data",
+     "state": "done",
+     "detail": "4 practice sets, 3 repeats, 192 test cases"
+    },
+    {
+     "name": "Training",
+     "state": "active",
+     "detail": "1 of 3 agents trained so far"
+    },
+    {
+     "name": "Testing",
+     "state": "active",
+     "detail": "384 of 1,152 test conversations"
+    },
+    {
+     "name": "Analysis and decision",
+     "state": "todo",
+     "detail": "stage 1: continue (no step right yet); stage 2 next"
+    }
+   ],
+   "mixes": {
+    "title": "The 8 practice conversations that differ (of 300)",
+    "a": "Review step (“close under review”)",
+    "b": "Completion step (“close in progress”)",
+    "sa": "practice conversations with the review step",
+    "sb": "with the completion step",
+    "none": "neither step practised",
+    "top": 16,
+    "rows": [
+     [
+      "Neither",
+      0,
+      0,
+      "the control"
+     ],
+     [
+      "Review",
+      8,
+      0,
+      "tested on completion"
+     ],
+     [
+      "Complete",
+      0,
+      8,
+      "tested on review"
+     ],
+     [
+      "Fee step",
+      0,
+      0,
+      "different step; if needed"
+     ]
+    ]
+   },
+   "now_label": "Now"
+  },
   {
    "id": "branch",
    "name": "Both-outcomes test",
@@ -83,8 +154,7 @@
      ]
     ]
    },
-   "now_label": "Result",
-   "feature": true
+   "now_label": "Result"
   },
   {
    "id": "tier1",
@@ -224,18 +294,6 @@
   {
    "status": "done",
    "when": "20 Dec",
-   "title": "Review items",
-   "text": "How often each agent checks and what that costs (ours checks about as often as the ideal policy), where our gain comes from, and a tighter paper draft."
-  },
-  {
-   "status": "done",
-   "when": "20 Dec",
-   "title": "Shop test rerun",
-   "text": "With our standard setting our method is level with the best agents again, 22 points above its first version."
-  },
-  {
-   "status": "done",
-   "when": "20 Dec",
    "title": "Outside expert review",
    "text": "We re-ran every check the reviewer proposed; all their numbers held. One example they built on did not hold in our logs, and the paper now says so."
   },
@@ -246,7 +304,19 @@
    "text": "Two examples of each answer were enough, whatever the mix. Agents never shown a timeout that needs a re-send mostly got it wrong. The paper keeps its main claim and reports this test."
   },
   {
+   "status": "done",
+   "when": "21 Dec",
+   "title": "Second outside review",
+   "text": "It asked why some equally rare situations gain a lot and others nothing. All 52 of its numbers match our data. Most situations without a gain are ones normal practice already gets right."
+  },
+  {
    "status": "now",
+   "when": "21 Dec",
+   "title": "Transfer test",
+   "text": "Does practising one step teach a similar one? Written down before any data; the control agent comes first."
+  },
+  {
+   "status": "next",
    "when": "Late Dec",
    "title": "Final paper checks",
    "text": "An independent review of the whole paper, and a check of every reference before it is cited."
