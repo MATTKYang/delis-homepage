@@ -1,23 +1,23 @@
 {
- "updated": "2026-12-21T05:38:54+00:00",
- "overall": 96,
+ "updated": "2026-12-21T05:41:13+00:00",
+ "overall": 93,
  "jobs": {
-  "running": 1,
-  "queued": 1
+  "running": 2,
+  "queued": 0
  },
  "experiments": [
   {
    "id": "transfer",
    "name": "Does one step teach another?",
    "what": "Some equally rare situations gain a lot from DeLIS and others nothing. One reason may be that practising one step teaches a similar step for free. Small agents get the same 300 practice conversations except 8: in those 8 they practise one step, the other, or neither. Then we test both steps.",
-   "now": "Stage 1: the control agent got neither step right in any of its 256 test conversations, so there is room to learn. Stage 2: two agents, each practising one step, are training now.",
+   "now": "Stage 2: each agent learned the step it practised (100% and 77% right). On the other step it did the right thing in 92 to 100% of cases: it read the history and took the step named there. But it then told the customer the wrong status, the one its own step shows, so on the full test it scored 0. The check carried over; the report did not. Stage 3 repeats all three agents twice more to see if this holds.",
    "badge": "Running",
-   "progress": 80,
+   "progress": 63,
    "stages": [
     {
      "name": "Question and pass rule written down",
      "state": "done",
-     "detail": "21 Dec, before any data"
+     "detail": "21 Dec, before any data; prediction added after stage 2"
     },
     {
      "name": "Practice data",
@@ -26,18 +26,18 @@
     },
     {
      "name": "Training",
-     "state": "done",
-     "detail": "3 of 3 agents trained so far"
+     "state": "active",
+     "detail": "3 of 9 agents trained so far"
     },
     {
      "name": "Testing",
-     "state": "done",
-     "detail": "1,152 of 1,152 test conversations"
+     "state": "active",
+     "detail": "1,152 of 3,456 test conversations"
     },
     {
      "name": "Analysis and decision",
-     "state": "todo",
-     "detail": "stage 1: continue (no step right yet); stage 2 next"
+     "state": "active",
+     "detail": "after stage 2: continue as written; the split is now a written prediction"
     }
    ],
    "mixes": {
@@ -313,7 +313,7 @@
    "status": "now",
    "when": "21 Dec",
    "title": "Transfer test",
-   "text": "Does practising one step teach a similar one? Written down before any data; the control agent comes first."
+   "text": "Does practising one step teach a similar one? So far the check carries over and the status report does not. Two more repeats are running."
   },
   {
    "status": "next",
