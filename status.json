@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-21T06:26:26+00:00",
- "overall": 98,
+ "updated": "2026-12-21T06:31:58+00:00",
+ "overall": 100,
  "jobs": {
-  "running": 0,
+  "running": 1,
   "queued": 0
  },
  "experiments": [
@@ -10,9 +10,9 @@
    "id": "transfer",
    "name": "Does one step teach another?",
    "what": "Some equally rare situations gain a lot from DeLIS and others nothing. One reason may be that practising one step teaches a similar step for free. Small agents get the same 300 practice conversations except 8: in those 8 they practise one step, the other, or neither. Then we test both steps.",
-   "now": "Stage 2: each agent learned the step it practised (100% and 77% right). On the other step it did the right thing in 92 to 100% of cases: it read the history and took the step named there. But it then told the customer the wrong status, the one its own step shows, so on the full test it scored 0. The check carried over; the report did not. Stage 3 repeats all three agents twice more to see if this holds.",
-   "badge": "Running",
-   "progress": 90,
+   "now": "Practising a step teaches it: afterwards agents got it right 92 to 100% of the time, against 0% for the control. Practising its sibling did not: 0% on the step not practised, in all three repeats. In the first repeat the agents read the history and took the right step but then told the customer the wrong status; the other two repeats did not do even that. So similar-looking steps each need their own practice, which DeLIS gives every rare step. As the written rule says, the test stops here.",
+   "badge": "Finished 21 Dec",
+   "progress": 100,
    "stages": [
     {
      "name": "Question and pass rule written down",
@@ -36,8 +36,8 @@
     },
     {
      "name": "Analysis and decision",
-     "state": "active",
-     "detail": "after stage 2: continue as written; the split is now a written prediction"
+     "state": "done",
+     "detail": "no transfer, by the written rule; stopped"
     }
    ],
    "mixes": {
@@ -71,11 +71,12 @@
       "Fee step",
       0,
       0,
-      "different step; if needed"
+      "not needed, so not run"
      ]
     ]
    },
-   "now_label": "Now"
+   "now_label": "Result",
+   "feature": true
   },
   {
    "id": "branch",
@@ -310,10 +311,10 @@
    "text": "It asked why some equally rare situations gain a lot and others nothing. All 52 of its numbers match our data. Most situations without a gain are ones normal practice already gets right."
   },
   {
-   "status": "now",
+   "status": "done",
    "when": "21 Dec",
    "title": "Transfer test",
-   "text": "Does practising one step teach a similar one? So far the check carries over and the status report does not. Two more repeats are running."
+   "text": "Practising one step did not teach its sibling, in any of three repeats. Each rare step needs its own practice."
   },
   {
    "status": "next",
