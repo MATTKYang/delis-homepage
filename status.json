@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-21T05:41:13+00:00",
- "overall": 93,
+ "updated": "2026-12-21T05:56:17+00:00",
+ "overall": 94,
  "jobs": {
   "running": 2,
   "queued": 0
@@ -12,7 +12,7 @@
    "what": "Some equally rare situations gain a lot from DeLIS and others nothing. One reason may be that practising one step teaches a similar step for free. Small agents get the same 300 practice conversations except 8: in those 8 they practise one step, the other, or neither. Then we test both steps.",
    "now": "Stage 2: each agent learned the step it practised (100% and 77% right). On the other step it did the right thing in 92 to 100% of cases: it read the history and took the step named there. But it then told the customer the wrong status, the one its own step shows, so on the full test it scored 0. The check carried over; the report did not. Stage 3 repeats all three agents twice more to see if this holds.",
    "badge": "Running",
-   "progress": 63,
+   "progress": 68,
    "stages": [
     {
      "name": "Question and pass rule written down",
@@ -27,7 +27,7 @@
     {
      "name": "Training",
      "state": "active",
-     "detail": "3 of 9 agents trained so far"
+     "detail": "5 of 9 agents trained so far"
     },
     {
      "name": "Testing",
