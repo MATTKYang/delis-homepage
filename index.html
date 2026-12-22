@@ -133,7 +133,7 @@
 <section id="how" aria-labelledby="how-h">
   <div class="wrap">
     <h2 id="how-h">Three ingredients of DeLIS training</h2>
-    <p class="section-lead">In one sentence: practise every open decision, and grade each step by what the agent could know at that moment.</p>
+    <p class="section-lead">In one sentence: practise every open decision, and never reward a lucky guess.</p>
     <ol class="cards">
       <li class="card">
         <svg class="card__icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="8" width="36" height="32" rx="6"/><path d="M14 18h20M14 25h12M14 32h16"/><circle cx="36" cy="25" r="4" class="acc"/></svg>
@@ -150,10 +150,20 @@
       <li class="card">
         <svg class="card__icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16"/><path d="M17 24l5 5 9-10" class="acc-line"/></svg>
         <span class="card__step">3</span>
-        <h3>Grade by what is knowable</h3>
-        <p>A teacher grades every turn by what can be known: act when every system variant we build from the rules agrees, otherwise check or ask first. Guessing is marked unsafe. In the generated worlds this teacher is exact.</p>
+        <h3>Never reward a lucky guess</h3>
+        <p>A guess can happen to work on one system. The agent should act only when every system variant we build from the rules agrees, and otherwise check or ask first. The two versions below teach this in different ways.</p>
       </li>
     </ol>
+    <ul class="cards cards--2" style="margin-top:20px" aria-label="The two versions of DeLIS">
+      <li class="card">
+        <h3 style="margin-top:0">DeLIS-SFT: learns from a teacher</h3>
+        <p>A teacher grades every turn by what the agent could know at that moment, and guessing is marked unsafe. In the generated worlds this teacher is exact. Every DeLIS result on this page comes from this version.</p>
+      </li>
+      <li class="card">
+        <h3 style="margin-top:0">DeLIS-GRPO: learns by trial and error</h3>
+        <p>The agent tries the tricky moments itself, on systems that settle them differently. A guess that works on one fails on another, so checking first pays off. This version is being tested now; its results are still to come.</p>
+      </li>
+    </ul>
   </div>
 </section>
 
