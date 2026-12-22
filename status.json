@@ -1,16 +1,16 @@
 {
- "updated": "2026-12-22T08:57:05+00:00",
+ "updated": "2026-12-22T09:10:23+00:00",
  "overall": 92,
  "jobs": {
-  "running": 2,
-  "queued": 58
+  "running": 0,
+  "queued": 60
  },
  "experiments": [
   {
    "id": "budget",
    "name": "How much practice does it take?",
-   "what": "Our theory says that practising at the tricky moments needs far fewer practice conversations. We now test that directly, add two stronger comparison methods, and re-test the online shop only where its tricky moments occur.",
-   "now": "Started 22 Dec. The predictions were written down first: with 75 practice conversations, our method should match ordinary training with 1,200. The models are waiting for graphics cards; results follow over the next days.",
+   "what": "Our theory says that practising at the tricky moments needs far fewer practice conversations. We test that directly, add stronger comparison methods, including reinforcement learning, and re-test the online shop only where its tricky moments occur.",
+   "now": "Started 22 Dec. The predictions were written down first: with 75 practice conversations, our method should match ordinary training with 1,200. A small trial of reinforcement learning goes first, to check that it learns at all. All models are waiting for graphics cards.",
    "badge": "Running",
    "progress": 50,
    "stages": [
@@ -23,6 +23,11 @@
      "name": "Training data",
      "state": "done",
      "detail": "5 practice budgets from 75 to 1,200"
+    },
+    {
+     "name": "Reinforcement learning trial",
+     "state": "active",
+     "detail": "one setting, before 54 full runs"
     },
     {
      "name": "Training",
