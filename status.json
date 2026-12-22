@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T09:55:36+00:00",
+ "updated": "2026-12-22T11:31:12+00:00",
  "overall": 92,
  "jobs": {
   "running": 2,
@@ -10,7 +10,7 @@
    "id": "budget",
    "name": "How much practice does it take?",
    "what": "Our theory says that practising at the tricky moments needs far fewer practice conversations. We test that directly, add stronger comparison methods, including reinforcement learning, and re-test the online shop only where its tricky moments occur.",
-   "now": "Started 22 Dec. The predictions were written down first: with 75 practice conversations, our method should match ordinary training with 1,200. A small trial of reinforcement learning goes first, to check that it learns at all. All models are waiting for graphics cards.",
+   "now": "Started 22 Dec. The predictions were written down first: with 75 practice conversations, our method should match ordinary training with 1,200. In a small trial, reinforcement learning raised success on new tasks from 58% to 89%, so it is a strong comparison method. One more setting is being checked before the full runs.",
    "badge": "Running",
    "progress": 50,
    "stages": [
