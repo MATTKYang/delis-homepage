@@ -1,18 +1,18 @@
 {
- "updated": "2026-12-23T13:09:32+00:00",
- "overall": 92,
+ "updated": "2026-12-23T14:17:43+00:00",
+ "overall": 94,
  "jobs": {
   "running": 2,
-  "queued": 52
+  "queued": 58
  },
  "experiments": [
   {
    "id": "budget",
    "name": "How much practice does it take?",
    "what": "Our theory says that practising at the tricky moments needs far fewer practice conversations. We test that directly, add stronger comparison methods, including reinforcement learning, and re-test the online shop only where its tricky moments occur.",
-   "now": "Started 22 Dec. The predictions were written down first: with 75 practice conversations, our method should match ordinary training with 1,200. In a small trial, ordinary reinforcement learning (GRPO) raised success on new tasks from 58% to 89%, so it is a strong comparison. Next come 54 full runs, including DeLIS-GRPO, our method with reinforcement learning. They are waiting for graphics cards.",
+   "now": "The first practice-budget models are trained and being tested. The small reinforcement-learning trial passed: ordinary reinforcement learning (GRPO) raised success on new tasks from 56% to 89.5%, so it is a strong comparison. The 54 full runs, including DeLIS-GRPO, are now joining the queue for graphics cards.",
    "badge": "Running",
-   "progress": 50,
+   "progress": 67,
    "stages": [
     {
      "name": "Predictions registered",
@@ -26,8 +26,8 @@
     },
     {
      "name": "Reinforcement learning trial",
-     "state": "active",
-     "detail": "one setting, before 54 full runs"
+     "state": "done",
+     "detail": "passed, 22 Dec"
     },
     {
      "name": "Training",
@@ -36,7 +36,7 @@
     },
     {
      "name": "Testing",
-     "state": "todo",
+     "state": "active",
      "detail": ""
     },
     {
