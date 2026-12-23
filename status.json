@@ -1,16 +1,51 @@
 {
- "updated": "2026-12-23T15:23:38+00:00",
- "overall": 94,
+ "updated": "2026-12-23T16:28:26+00:00",
+ "overall": 88,
  "jobs": {
   "running": 2,
   "queued": 58
  },
  "experiments": [
   {
+   "id": "practice",
+   "name": "Practice or variety?",
+   "what": "Many projects train agents on as many simulated services as possible. Our data suggest something else matters more: how often the agent practises the tricky moment itself, and whether it sees every answer a check can give. We test the two against each other, with the same amount of training material: a handful of services with much practice, against about 300 services with little.",
+   "now": "Predictions were written down on 23 Dec, before any of these models existed. If a few well-practised services do not beat 300 varied ones, we drop the claim. The practice sets are built and the training jobs are waiting for a graphics card.",
+   "badge": "Started 23 Dec",
+   "progress": 50,
+   "stages": [
+    {
+     "name": "Predictions registered",
+     "state": "done",
+     "detail": "23 Dec, before any new model"
+    },
+    {
+     "name": "Training data",
+     "state": "done",
+     "detail": "54 sets, same amount of material"
+    },
+    {
+     "name": "Training",
+     "state": "active",
+     "detail": "54 small models"
+    },
+    {
+     "name": "Testing",
+     "state": "todo",
+     "detail": ""
+    },
+    {
+     "name": "Planned analysis",
+     "state": "todo",
+     "detail": ""
+    }
+   ]
+  },
+  {
    "id": "budget",
    "name": "How much practice does it take?",
-   "what": "Our theory says that practising at the tricky moments needs far fewer practice conversations. We test that directly, add stronger comparison methods, including reinforcement learning, and re-test the online shop only where its tricky moments occur.",
-   "now": "As of 23 Dec, 25 of the 144 practice-budget models and 6 of the 12 online shop models are trained, and the first ones are being tested. The small reinforcement-learning trial passed: ordinary reinforcement learning (GRPO) raised success on new tasks from 56% to 89.5%, so it is a strong comparison. The 54 full runs, including DeLIS-GRPO, are joining the queue for graphics cards.",
+   "what": "Our theory says that practising at the tricky moments needs far fewer practice conversations. We test that directly and add stronger comparison methods, including reinforcement learning.",
+   "now": "As of 23 Dec, 32 of the 144 practice-budget models are trained and the first ones are being tested. The small reinforcement-learning trial passed: ordinary reinforcement learning (GRPO) raised success on new tasks from 56% to 89.5%, so it is a strong comparison. These runs now wait behind the new practice-or-variety test.",
    "badge": "Running",
    "progress": 67,
    "stages": [
@@ -32,7 +67,7 @@
     {
      "name": "Training",
      "state": "active",
-     "detail": "198 small models, 54 reinforcement-learning models and 12 shop models"
+     "detail": "198 small models and 54 reinforcement-learning models"
     },
     {
      "name": "Testing",
@@ -237,7 +272,7 @@
    "id": "scim",
    "name": "Identity API (SCIM)",
    "what": "An agent manages user accounts and groups through the SCIM standard, then is tested on servers written independently of its training.",
-   "now": "Finished 15 Dec. Trained agents handled tricky cases safely 79% of the time, against 36% for an untrained agent given the documentation. Ours was not clearly better than training on one simulator (+4.7 points, not significant after the planned correction), so the paper's headline rests on the controlled worlds.",
+   "now": "Finished 15 Dec. Trained agents handled tricky cases safely 79% of the time, against 36% for an untrained agent given the documentation. Ours was not clearly better than training on one simulator (+4.7 points, not significant after the planned correction), so the paper's headline rests on the controlled worlds. Since 23 Dec we are adding one more comparison group of 5 models, to separate the effect of our labels from the effect of practising at tricky moments.",
    "badge": "Finished 15 Dec",
    "progress": 100,
    "stages": [
@@ -283,7 +318,7 @@
    "id": "retail",
    "name": "Online shop (retail)",
    "what": "A customer-service agent for an online store talks to a simulated customer, on the public τ²-bench retail tasks.",
-   "now": "Finished 20 Dec. Our method's first version here started every practice conversation at a tricky moment and scored about 20 points lower. Rerun with our standard setting, where half start from the beginning, it is level with the best agents again (77% against 76%). No training clearly beat an untrained agent here.",
+   "now": "Finished 20 Dec. Our method's first version here started every practice conversation at a tricky moment and scored about 20 points lower. Rerun with our standard setting, where half start from the beginning, it is level with the best agents again (77% against 76%). No training clearly beat an untrained agent here. On 23 Dec we cancelled a planned re-test before it produced any result: our audit found that agents here already do as well on changed versions of the shop as on the original, so there was little left to gain. A short check of existing models now decides whether we train for this setting again.",
    "badge": "Finished 20 Dec",
    "progress": 100,
    "stages": [
@@ -363,10 +398,22 @@
    "text": "We re-checked every training budget and the strongest-looking comparison. The gains did not come from more training data. The single-simulator drop comes from that baseline's all-knowing teacher, not from simulators as such, and the paper will say so."
   },
   {
+   "status": "done",
+   "when": "23 Dec",
+   "title": "Audit of the training experiments",
+   "text": "The generated worlds and the user-directory results hold. The online shop's training data was too narrow, so we cancelled its re-test."
+  },
+  {
+   "status": "now",
+   "when": "From 23 Dec",
+   "title": "Practice or variety?",
+   "text": "A few services with much practice at the tricky moments, against about 300 services with little."
+  },
+  {
    "status": "now",
    "when": "From 22 Dec",
    "title": "Practice-budget test",
-   "text": "How many practice conversations each method needs, with stronger comparison methods, a reinforcement-learning version of DeLIS, and a focused re-test of the online shop."
+   "text": "How many practice conversations each method needs, with stronger comparison methods and a reinforcement-learning version of DeLIS."
   },
   {
    "status": "next",
