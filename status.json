@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T16:20:45+00:00",
+ "updated": "2026-12-24T16:22:50+00:00",
  "overall": 82,
  "jobs": {
   "running": 2,
@@ -10,9 +10,9 @@
    "id": "check",
    "name": "Do agents act on what they check?",
    "what": "Good agents check their work. In our development runs, agents trained on a single service did check, but when the check showed that something had gone wrong, almost none fixed it, and most reported success. Agents trained with DeLIS usually fixed it. We now test whether this holds.",
-   "now": "Three tests were written down on 24 Dec, before any new run: new cases for the existing agents, practice sets in which only a few conversations show the bad answer, and a service written by someone else. If the first two fail, the paper keeps its current lead.",
+   "now": "Three tests were written down on 24 Dec, before any new run. One is settled: neither of our two independently written services can show this problem, so it rests on our own simulator for now. The other two are new cases for the existing agents, and practice sets in which only a few conversations show the bad answer. If they fail, the paper keeps its current lead.",
    "badge": "Starting",
-   "progress": 25,
+   "progress": 33,
    "stages": [
     {
      "name": "Tests and pass rules written down",
@@ -31,8 +31,8 @@
     },
     {
      "name": "A service written by someone else",
-     "state": "active",
-     "detail": "checked by an independent analyst"
+     "state": "done",
+     "detail": "cannot show it: our two independent services never undo the change being checked"
     },
     {
      "name": "Missing comparison model",
