@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-24T23:03:02+00:00",
- "overall": 84,
+ "updated": "2026-12-24T23:03:18+00:00",
+ "overall": 85,
  "jobs": {
   "running": 1,
   "queued": 56
@@ -12,7 +12,7 @@
    "what": "Good agents check their work. In our development runs, agents trained on a single service did check, but when the check showed that something had gone wrong, almost none fixed it, and most reported success. Agents trained with DeLIS usually fixed it. We now test whether this holds.",
    "now": "Three tests were written down on 24 Dec, before any new run. One is settled: neither of our two independently written services can show this problem, so it rests on our own simulator for now. The other two are new cases for the existing agents, and practice sets in which only a few conversations show the bad answer. If they fail, the paper keeps its current lead.",
    "badge": "Running",
-   "progress": 42,
+   "progress": 50,
    "stages": [
     {
      "name": "Tests and pass rules written down",
@@ -21,13 +21,13 @@
     },
     {
      "name": "New cases for existing agents",
-     "state": "todo",
-     "detail": "40 new people, two versions of the service"
+     "state": "active",
+     "detail": "40 new people, two versions of the service; running"
     },
     {
      "name": "Practice sets with a few bad answers",
      "state": "todo",
-     "detail": "4 or 16 of about 50 conversations"
+     "detail": "4 or 16 of about 50 conversations; sets built, training next"
     },
     {
      "name": "A service written by someone else",
