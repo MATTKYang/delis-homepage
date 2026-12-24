@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-24T23:01:27+00:00",
+ "updated": "2026-12-24T23:03:02+00:00",
  "overall": 84,
  "jobs": {
   "running": 1,
-  "queued": 55
+  "queued": 56
  },
  "experiments": [
   {
@@ -37,7 +37,7 @@
     {
      "name": "Missing comparison model",
      "state": "active",
-     "detail": "1 of 5 models trained: DeLIS's labels without its targeting"
+     "detail": "2 of 5 models trained: DeLIS's labels without its targeting"
     },
     {
      "name": "Planned analysis",
