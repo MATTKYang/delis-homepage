@@ -1,16 +1,56 @@
 {
- "updated": "2026-12-24T15:23:55+00:00",
- "overall": 90,
+ "updated": "2026-12-24T16:20:45+00:00",
+ "overall": 82,
  "jobs": {
   "running": 2,
-  "queued": 54
+  "queued": 58
  },
  "experiments": [
+  {
+   "id": "check",
+   "name": "Do agents act on what they check?",
+   "what": "Good agents check their work. In our development runs, agents trained on a single service did check, but when the check showed that something had gone wrong, almost none fixed it, and most reported success. Agents trained with DeLIS usually fixed it. We now test whether this holds.",
+   "now": "Three tests were written down on 24 Dec, before any new run: new cases for the existing agents, practice sets in which only a few conversations show the bad answer, and a service written by someone else. If the first two fail, the paper keeps its current lead.",
+   "badge": "Starting",
+   "progress": 25,
+   "stages": [
+    {
+     "name": "Tests and pass rules written down",
+     "state": "done",
+     "detail": "24 Dec, before any new run"
+    },
+    {
+     "name": "New cases for existing agents",
+     "state": "todo",
+     "detail": "40 new people, two versions of the service"
+    },
+    {
+     "name": "Practice sets with a few bad answers",
+     "state": "todo",
+     "detail": "4 or 16 of about 50 conversations"
+    },
+    {
+     "name": "A service written by someone else",
+     "state": "active",
+     "detail": "checked by an independent analyst"
+    },
+    {
+     "name": "Missing comparison model",
+     "state": "todo",
+     "detail": "5 models: DeLIS's labels without its targeting"
+    },
+    {
+     "name": "Planned analysis",
+     "state": "todo",
+     "detail": ""
+    }
+   ]
+  },
   {
    "id": "practice",
    "name": "Practice or variety?",
    "what": "Many projects train agents on as many simulated services as possible. Our data suggest something else matters more: how often the agent practises the tricky moment itself, and whether it sees every answer a check can give. We test the two against each other, with the same amount of training material: a handful of services with much practice, against about 300 services with little.",
-   "now": "Predictions were written down on 23 Dec, before any of these models existed. If a few well-practised services do not beat 300 varied ones, we drop the claim. As of 24 Dec, 18 of the 54 models are trained and 15 of those are fully tested. The results stay closed until all six worlds are done.",
+   "now": "Predictions were written down on 23 Dec, before any of these models existed. If a few well-practised services do not beat 300 varied ones, we drop the claim. As of 24 Dec, 18 of the 54 models are trained and 15 of those are fully tested. The results stay closed until all six worlds are done. The next models wait until the new test above has run.",
    "badge": "Running",
    "progress": 60,
    "stages": [
@@ -402,6 +442,12 @@
    "when": "23 Dec",
    "title": "Audit of the training experiments",
    "text": "The generated worlds and the user-directory results hold. The online shop's training data was too narrow, so we cancelled its re-test."
+  },
+  {
+   "status": "now",
+   "when": "From 24 Dec",
+   "title": "Do agents act on what they check?",
+   "text": "Existing agents on new cases, then practice sets where only a few conversations show the bad answer."
   },
   {
    "status": "now",
