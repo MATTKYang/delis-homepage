@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-24T02:30:48+00:00",
- "overall": 88,
+ "updated": "2026-12-24T03:22:14+00:00",
+ "overall": 90,
  "jobs": {
   "running": 2,
   "queued": 54
@@ -10,9 +10,9 @@
    "id": "practice",
    "name": "Practice or variety?",
    "what": "Many projects train agents on as many simulated services as possible. Our data suggest something else matters more: how often the agent practises the tricky moment itself, and whether it sees every answer a check can give. We test the two against each other, with the same amount of training material: a handful of services with much practice, against about 300 services with little.",
-   "now": "Predictions were written down on 23 Dec, before any of these models existed. If a few well-practised services do not beat 300 varied ones, we drop the claim. The practice sets are built and the training jobs are waiting for a graphics card.",
-   "badge": "Started 23 Dec",
-   "progress": 50,
+   "now": "Predictions were written down on 23 Dec, before any of these models existed. If a few well-practised services do not beat 300 varied ones, we drop the claim. As of 24 Dec, 18 of the 54 models are trained and 15 of those are fully tested. The results stay closed until all six worlds are done.",
+   "badge": "Running",
+   "progress": 60,
    "stages": [
     {
      "name": "Predictions registered",
@@ -27,12 +27,12 @@
     {
      "name": "Training",
      "state": "active",
-     "detail": "54 small models"
+     "detail": "18 of 54 small models, 24 Dec"
     },
     {
      "name": "Testing",
-     "state": "todo",
-     "detail": ""
+     "state": "active",
+     "detail": "15 of 54 models, 24 Dec"
     },
     {
      "name": "Planned analysis",
@@ -45,7 +45,7 @@
    "id": "budget",
    "name": "How much practice does it take?",
    "what": "Our theory says that practising at the tricky moments needs far fewer practice conversations. We test that directly and add stronger comparison methods, including reinforcement learning.",
-   "now": "As of 23 Dec, 32 of the 144 practice-budget models are trained and the first ones are being tested. The small reinforcement-learning trial passed: ordinary reinforcement learning (GRPO) raised success on new tasks from 56% to 89.5%, so it is a strong comparison. On our main machines these runs now wait behind the new practice-or-variety test; part of the training is also queued on a second computer cluster.",
+   "now": "As of 24 Dec, 34 of the 144 practice-budget models are trained and the first ones are being tested. The small reinforcement-learning trial passed: ordinary reinforcement learning (GRPO) raised success on new tasks from 56% to 89.5%, so it is a strong comparison. On our main machines these runs now wait behind the new practice-or-variety test; part of the training is also queued on a second computer cluster.",
    "badge": "Running",
    "progress": 67,
    "stages": [
@@ -318,7 +318,7 @@
    "id": "retail",
    "name": "Online shop (retail)",
    "what": "A customer-service agent for an online store talks to a simulated customer, on the public τ²-bench retail tasks.",
-   "now": "Finished 20 Dec. Our method's first version here started every practice conversation at a tricky moment and scored about 20 points lower. Rerun with our standard setting, where half start from the beginning, it is level with the best agents again (77% against 76%). No training clearly beat an untrained agent here. On 23 Dec we cancelled a planned re-test before it produced any result: our audit found that agents here already do as well on changed versions of the shop as on the original, so there was little left to gain. A short check of existing models now decides whether we train for this setting again.",
+   "now": "Finished 20 Dec. Our method's first version here started every practice conversation at a tricky moment and scored about 20 points lower. Rerun with our standard setting, where half start from the beginning, it is level with the best agents again (77% against 76%). No training clearly beat an untrained agent here. On 23 Dec we cancelled a planned re-test before it produced any result: our audit found that agents here already do as well on changed versions of the shop as on the original, so there was little left to gain. A check of existing models, running since 24 Dec, decides whether we train for this setting again.",
    "badge": "Finished 20 Dec",
    "progress": 100,
    "stages": [
