@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-25T18:42:52+00:00",
+ "updated": "2026-12-25T19:18:36+00:00",
  "overall": 91,
  "jobs": {
   "running": 2,
-  "queued": 51
+  "queued": 50
  },
  "experiments": [
   {
@@ -50,7 +50,7 @@
    "id": "practice",
    "name": "Practice or variety?",
    "what": "Many projects train agents on as many simulated services as possible. We test whether practising the tricky moment itself matters more: a few services with much practice, against about 300 services with little.",
-   "now": "30 of 54 models are tested; the results stay closed until all six worlds are done. Predictions were written down on 23 Dec, before any model existed. If a few well-practised services do not beat 300 varied ones, we drop the claim.",
+   "now": "42 of 54 models are tested; the results stay closed until all six worlds are done. Predictions were written down on 23 Dec, before any model existed. If a few well-practised services do not beat 300 varied ones, we drop the claim.",
    "badge": "Running",
    "progress": 60,
    "stages": [
@@ -67,12 +67,12 @@
     {
      "name": "Training",
      "state": "active",
-     "detail": "31 of 54 small models, 25 Dec"
+     "detail": "44 of 54 small models, 25 Dec"
     },
     {
      "name": "Testing",
      "state": "active",
-     "detail": "30 of 54, 25 Dec"
+     "detail": "42 of 54, 25 Dec; four of six worlds complete"
     },
     {
      "name": "Planned analysis",
@@ -85,7 +85,7 @@
    "id": "budget",
    "name": "How much practice does it take?",
    "what": "Our theory says that practising at the tricky moments needs far fewer practice conversations. We test that directly and add stronger comparison methods, including reinforcement learning.",
-   "now": "60 of 144 models are trained, and a second computer cluster is training more. In a small trial, ordinary reinforcement learning (GRPO) raised success on new tasks from 56% to 89.5%, so it is a strong comparison.",
+   "now": "63 of 144 models are trained, and a second computer cluster is training more. In a small trial, ordinary reinforcement learning (GRPO) raised success on new tasks from 56% to 89.5%, so it is a strong comparison.",
    "badge": "Running",
    "progress": 67,
    "stages": [
@@ -107,7 +107,7 @@
     {
      "name": "Training",
      "state": "active",
-     "detail": "60 of 144 budget models, 25 Dec; then 54 with stronger methods and 54 by reinforcement learning"
+     "detail": "63 of 144 budget models, 25 Dec; then 54 with stronger methods and 54 by reinforcement learning"
     },
     {
      "name": "Testing",
