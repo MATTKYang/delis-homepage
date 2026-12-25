@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-25T03:22:19+00:00",
- "overall": 86,
+ "updated": "2026-12-25T03:30:42+00:00",
+ "overall": 87,
  "jobs": {
   "running": 2,
-  "queued": 55
+  "queued": 54
  },
  "experiments": [
   {
@@ -12,7 +12,7 @@
    "what": "Good agents check their work. In our development runs, agents trained on a single service did check, but when the check showed that something had gone wrong, almost none fixed it, and most reported success. Agents trained with DeLIS usually fixed it. We now test whether this holds.",
    "now": "The first test passed on 25 Dec. On 40 new people, with a service that quietly drops a person from their groups when their login is suspended, agents trained on a single service fixed it in 1 of 200 conversations, although they looked every time and reported success in 199. DeLIS agents fixed it in 191 of 200, and agents trained on many random services in 114. Telling the single-service agents to compare what they expected with what they saw hardly helped (4 of 200). Next comes the test of the cause: practice sets in which only a few conversations show the bad answer. Neither of our two independently written services can show this problem, so it rests on our own simulator for now.",
    "badge": "Running",
-   "progress": 58,
+   "progress": 67,
    "stages": [
     {
      "name": "Tests and pass rules written down",
@@ -26,8 +26,8 @@
     },
     {
      "name": "Practice sets with a few bad answers",
-     "state": "todo",
-     "detail": "4 or 16 of about 50 conversations; sets built, training next"
+     "state": "active",
+     "detail": "4 or 16 of about 50 conversations; first of 4 models training"
     },
     {
      "name": "A service written by someone else",
@@ -37,7 +37,7 @@
     {
      "name": "Missing comparison model",
      "state": "active",
-     "detail": "3 of 5 models trained: DeLIS's labels without its targeting"
+     "detail": "4 of 5 models trained: DeLIS's labels without its targeting"
     },
     {
      "name": "Planned analysis",
