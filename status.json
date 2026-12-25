@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T13:43:15+00:00",
+ "updated": "2026-12-25T14:40:02+00:00",
  "overall": 90,
  "jobs": {
   "running": 2,
@@ -50,7 +50,7 @@
    "id": "practice",
    "name": "Practice or variety?",
    "what": "Many projects train agents on as many simulated services as possible. Our data suggest something else matters more: how often the agent practises the tricky moment itself, and whether it sees every answer a check can give. We test the two against each other, with the same amount of training material: a handful of services with much practice, against about 300 services with little.",
-   "now": "Predictions were written down on 23 Dec, before any of these models existed. If a few well-practised services do not beat 300 varied ones, we drop the claim. As of 24 Dec, 27 of the 54 models are trained and fully tested, which completes three of the six worlds. The results stay closed until all six worlds are done. The next models wait until the new test above has run.",
+   "now": "Predictions were written down on 23 Dec, before any of these models existed. If a few well-practised services do not beat 300 varied ones, we drop the claim. As of 25 Dec, 31 of the 54 models are trained and 30 are tested; three of the six worlds are complete and the fourth is running. The results stay closed until all six worlds are done.",
    "badge": "Running",
    "progress": 60,
    "stages": [
@@ -444,10 +444,10 @@
    "text": "The generated worlds and the user-directory results hold. The online shop's training data was too narrow, so we cancelled its re-test."
   },
   {
-   "status": "now",
-   "when": "From 24 Dec",
+   "status": "done",
+   "when": "25 Dec",
    "title": "Do agents act on what they check?",
-   "text": "Existing agents on new cases, then practice sets where only a few conversations show the bad answer."
+   "text": "Our agents repaired 191 of 200 cases, single-service agents 1, although they always looked. The gain comes from choosing the right practice moments. A test of the exact cause failed, and the paper says so."
   },
   {
    "status": "now",
@@ -471,7 +471,7 @@
    "status": "next",
    "when": "Late Dec",
    "title": "Final paper checks",
-   "text": "An independent review of the whole paper, and a check of every reference before it is cited."
+   "text": "An independent review of the whole paper, and a check of every reference before it is cited. The paper already holds the 25 Dec results."
   },
   {
    "status": "next",
