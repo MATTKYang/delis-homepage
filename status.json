@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-25T11:40:23+00:00",
- "overall": 88,
+ "updated": "2026-12-25T13:28:11+00:00",
+ "overall": 90,
  "jobs": {
-  "running": 2,
+  "running": 1,
   "queued": 54
  },
  "experiments": [
@@ -10,9 +10,9 @@
    "id": "check",
    "name": "Do agents act on what they check?",
    "what": "Good agents check their work. In our development runs, agents trained on a single service did check, but when the check showed that something had gone wrong, almost none fixed it, and most reported success. Agents trained with DeLIS usually fixed it. We now test whether this holds.",
-   "now": "The first test passed on 25 Dec. On 40 new people, with a service that quietly drops a person from their groups when their login is suspended, agents trained on a single service fixed it in 1 of 200 conversations, although they looked every time and reported success in 199. DeLIS agents fixed it in 191 of 200, and agents trained on many random services in 114. Telling the single-service agents to compare what they expected with what they saw hardly helped (4 of 200). The comparison model, which has DeLIS's labels but not its targeting, fixed it in 126 of 200. So the targeting makes the difference, and not only the labels. Next comes the test of the cause: practice sets in which only a few conversations show the bad answer. Neither of our two independently written services can show this problem, so it rests on our own simulator for now.",
+   "now": "The first test passed on 25 Dec. On 40 new people, with a service that quietly drops a person from their groups when their login is suspended, agents trained on a single service fixed it in 1 of 200 conversations, although they looked every time and reported success in 199. DeLIS agents fixed it in 191 of 200, and agents trained on many random services in 114. Telling the single-service agents to compare what they expected with what they saw hardly helped (4 of 200). The comparison model, which has DeLIS's labels but not its targeting, fixed it in 126 of 200. So the targeting makes the difference, and not only the labels. The test of the cause failed on 25 Dec. We gave two single-service agents 16 practice conversations that show the bad answer; one then fixed 24 of 40 cases, the other only 3, and both had to reach 16. So we report the finding as an observation, and the paper keeps its current lead. Neither of our two independently written services can show this problem, so it rests on our own simulator for now.",
    "badge": "Running",
-   "progress": 75,
+   "progress": 92,
    "stages": [
     {
      "name": "Tests and pass rules written down",
@@ -26,8 +26,8 @@
     },
     {
      "name": "Practice sets with a few bad answers",
-     "state": "active",
-     "detail": "4 or 16 of about 50 conversations; 2 of 4 models trained, the third training"
+     "state": "done",
+     "detail": "failed 25 Dec: 24 of 40 and 3 of 40, both had to reach 16; the smaller dose is still running"
     },
     {
      "name": "A service written by someone else",
@@ -41,8 +41,8 @@
     },
     {
      "name": "Planned analysis",
-     "state": "todo",
-     "detail": ""
+     "state": "active",
+     "detail": "tests 1 and 2 and the comparison model analysed as planned; smaller dose to come"
     }
    ]
   },
