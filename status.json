@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-25T10:29:45+00:00",
+ "updated": "2026-12-25T10:33:58+00:00",
  "overall": 87,
  "jobs": {
-  "running": 1,
-  "queued": 57
+  "running": 2,
+  "queued": 56
  },
  "experiments": [
   {
@@ -27,7 +27,7 @@
     {
      "name": "Practice sets with a few bad answers",
      "state": "active",
-     "detail": "4 or 16 of about 50 conversations; 1 of 4 models trained; waiting for a free GPU"
+     "detail": "4 or 16 of about 50 conversations; 2 of 4 models trained, the third training"
     },
     {
      "name": "A service written by someone else",
@@ -37,7 +37,7 @@
     {
      "name": "Missing comparison model",
      "state": "active",
-     "detail": "all 5 models trained, test waiting for a free GPU: DeLIS's labels without its targeting"
+     "detail": "all 5 models trained, test running: DeLIS's labels without its targeting"
     },
     {
      "name": "Planned analysis",
