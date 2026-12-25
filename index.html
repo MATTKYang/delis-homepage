@@ -30,12 +30,11 @@
     </a>
     <nav aria-label="Sections">
       <ul class="nav__links">
-        <li><a href="#problem">The problem</a></li>
-        <li><a href="#how">How it works</a></li>
+        <li><a href="#idea">The idea</a></li>
         <li><a href="#results">Results</a></li>
-        <li><a href="#checks">Checks</a></li>
         <li><a href="#progress">Progress</a></li>
-        <li><a href="#plan">Plan</a></li>
+        <li><a href="#plan">Next</a></li>
+        <li><a href="#checks">Checks</a></li>
       </ul>
     </nav>
     <span class="live-pill" id="live-pill" aria-live="polite"><i aria-hidden="true"></i><span>Live status</span></span>
@@ -50,12 +49,11 @@
     <div class="hero__text">
       <p class="eyebrow">Research project · AI agents that use software tools</p>
       <h1 id="hero-h">Teaching AI agents what to do where the rules are silent</h1>
-      <p class="lead">Written rules for software leave many details open, and every real system fills them in its own way. DeLIS finds those open details, trains the agent on them on purpose, and teaches it to check or ask when it cannot know the answer, then act on what it finds.</p>
+      <p class="lead">Written rules for software leave details open, and every real system fills them in its own way. DeLIS trains agents on exactly those details, so they check instead of guessing, and act on what they find.</p>
       <div class="btn-row">
         <a class="btn btn--primary" href="#progress">See live progress</a>
-        <a class="btn btn--secondary" href="#how">Read how it works</a>
+        <a class="btn btn--secondary" href="#results">See what we found</a>
       </div>
-      <p class="proof"><strong>96%</strong> of conversations ended safe and complete on the rarest cases in our generated test worlds, against 80% for the same grading without targeted practice and 52% for an agent trained on one simulator.</p>
     </div>
 
     <div class="hero__art" role="img" aria-label="A practice episode in the DeLIS viewer: a shipping upgrade leaves a fee notice that the rules do not explain, and the agent checks the order history before it confirms anything.">
@@ -89,15 +87,16 @@
   </div>
 </section>
 
-<!-- 2 · the problem -->
-<section class="band" id="problem" aria-labelledby="problem-h">
-  <div class="wrap split">
-    <div class="split__text">
-      <h2 id="problem-h">Why agents trained in one simulator break on real systems</h2>
-      <p>AI agents that call software tools, such as refund systems, ticket queues or user directories, are trained in a simulator. A simulator is one particular reading of the written rules.</p>
-      <p>Real systems follow the same rules but settle the open details differently: when a refund is allowed, who may approve a ticket, what happens to a deleted account's groups. An agent that learned the simulator's habits guesses, and on another system the guess can be wrong.</p>
-    </div>
-    <figure class="diagram" aria-label="One rulebook, many systems: the training simulator is only one of several systems that follow the same rules but settle open details differently.">
+<!-- 2 · the idea -->
+<section class="band" id="idea" aria-labelledby="idea-h">
+  <div class="wrap">
+    <div class="split">
+      <div class="split__text">
+        <h2 id="idea-h">One rulebook, many systems</h2>
+        <p>An agent learns in one simulator, which is just one reading of the rules. Real systems follow the same rules but settle the open details differently, so its habits can be wrong there.</p>
+        <p>DeLIS practises every open detail and never rewards a lucky guess.</p>
+      </div>
+      <figure class="diagram" aria-label="One rulebook, many systems: the training simulator is only one of several systems that follow the same rules but settle open details differently.">
       <svg viewBox="0 0 520 380" role="img" aria-hidden="true">
         <defs>
           <linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#8fa68e" stop-opacity=".2"/><stop offset="1" stop-color="#8fa68e" stop-opacity=".7"/></linearGradient>
@@ -109,10 +108,10 @@
           <path id="w4" d="M150 190 C 240 190, 250 330, 330 330"/>
         </g>
         <g class="pulses">
-          <circle r="4"><animateMotion dur="2.4s" repeatCount="2" path="M150 190 C 240 190, 250 60, 330 60"/></circle>
-          <circle r="4"><animateMotion dur="2.4s" begin=".3s" repeatCount="2" path="M150 190 C 240 190, 250 150, 330 150"/></circle>
-          <circle r="4"><animateMotion dur="2.4s" begin=".6s" repeatCount="2" path="M150 190 C 240 190, 250 240, 330 240"/></circle>
-          <circle r="4"><animateMotion dur="2.4s" begin=".9s" repeatCount="2" path="M150 190 C 240 190, 250 330, 330 330"/></circle>
+          <circle r="4" opacity="0"><set attributeName="opacity" to="1" begin="0s" dur="4.8s"/><animateMotion dur="2.4s" repeatCount="2" path="M150 190 C 240 190, 250 60, 330 60"/></circle>
+          <circle r="4" opacity="0"><set attributeName="opacity" to="1" begin=".3s" dur="4.8s"/><animateMotion dur="2.4s" begin=".3s" repeatCount="2" path="M150 190 C 240 190, 250 150, 330 150"/></circle>
+          <circle r="4" opacity="0"><set attributeName="opacity" to="1" begin=".6s" dur="4.8s"/><animateMotion dur="2.4s" begin=".6s" repeatCount="2" path="M150 190 C 240 190, 250 240, 330 240"/></circle>
+          <circle r="4" opacity="0"><set attributeName="opacity" to="1" begin=".9s" dur="4.8s"/><animateMotion dur="2.4s" begin=".9s" repeatCount="2" path="M150 190 C 240 190, 250 330, 330 330"/></circle>
         </g>
         <g class="hub">
           <rect x="20" y="140" width="130" height="100" rx="14"/>
@@ -126,85 +125,36 @@
         <g class="node"><rect x="330" y="302" width="170" height="56" rx="12"/><text x="346" y="326" class="t-strong">Store C</text><text x="346" y="346" class="t-dim">no partial refunds</text></g>
       </svg>
     </figure>
-  </div>
-</section>
-
-<!-- 3 · how it works -->
-<section id="how" aria-labelledby="how-h">
-  <div class="wrap">
-    <h2 id="how-h">Three ingredients of DeLIS training</h2>
-    <p class="section-lead">In one sentence: practise every open decision, and never reward a lucky guess.</p>
-    <ol class="cards">
-      <li class="card">
-        <svg class="card__icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="8" width="36" height="32" rx="6"/><path d="M14 18h20M14 25h12M14 32h16"/><circle cx="36" cy="25" r="4" class="acc"/></svg>
-        <span class="card__step">1</span>
-        <h3>Map the open details</h3>
-        <p>List every decision the written rules leave undecided. We call these hinges: points where systems that follow the rules can still disagree.</p>
-      </li>
-      <li class="card">
-        <svg class="card__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 34h32"/><path d="M8 34c6-14 10-20 16-20s10 6 16 20"/><circle cx="24" cy="14" r="4" class="acc"/><path d="M24 14v20" class="dash"/></svg>
-        <span class="card__step">2</span>
-        <h3>Restart at the hinges</h3>
-        <p>About half of the practice conversations restart just before a hinge, so rare situations get practised often. The rest run from the beginning, so whole tasks are still learned.</p>
-      </li>
-      <li class="card">
-        <svg class="card__icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16"/><path d="M17 24l5 5 9-10" class="acc-line"/></svg>
-        <span class="card__step">3</span>
-        <h3>Never reward a lucky guess</h3>
-        <p>A guess can happen to work on one system. The agent should act only when every system variant we build from the rules agrees, and otherwise check or ask first. The two versions below teach this in different ways.</p>
-      </li>
-    </ol>
-    <ul class="cards cards--2" style="margin-top:20px" aria-label="The two versions of DeLIS">
-      <li class="card">
-        <h3 style="margin-top:0">DeLIS-SFT: learns from a teacher</h3>
-        <p>A teacher grades every turn by what the agent could know at that moment, and guessing is marked unsafe. In the generated worlds this teacher is exact. Every DeLIS result on this page comes from this version.</p>
-      </li>
-      <li class="card">
-        <h3 style="margin-top:0">DeLIS-GRPO: learns by trial and error</h3>
-        <p>The agent tries the tricky moments itself, on systems that settle them differently. A guess that works on one fails on another, so checking first pays off. This version is being tested now; its results are still to come.</p>
-      </li>
-    </ul>
-  </div>
-</section>
-
-<!-- 4 · results -->
-<section class="band" id="results" aria-labelledby="results-h">
-  <div class="wrap">
-    <h2 id="results-h">What we found in three test settings</h2>
-    <p class="section-lead">From fully controlled to close to real use. The gain is clear where we control everything, and smaller or absent elsewhere. All three are in the paper.</p>
-    <div class="verdicts">
-      <article class="verdict" aria-labelledby="v1-h">
-        <span class="verdict__tag is-good">Clear gain</span>
-        <h3 id="v1-h">Generated worlds</h3>
-        <p class="verdict__sub">Orders, support tickets, access requests</p>
-        <p class="verdict__big">96%<small>right calls on rare open details with DeLIS</small></p>
-        <ul>
-          <li><b>80%</b>same grading, normal starts</li>
-          <li><b>52%</b>trained on one simulator</li>
-        </ul>
-      </article>
-      <article class="verdict" aria-labelledby="v2-h">
-        <span class="verdict__tag is-mixed">Mixed</span>
-        <h3 id="v2-h">Identity API (SCIM)</h3>
-        <p class="verdict__sub">Test servers written separately from training</p>
-        <p class="verdict__big">79%<small>tricky cases handled safely by trained agents</small></p>
-        <ul>
-          <li><b>36%</b>untrained agent with the documentation</li>
-          <li><b>+4.7</b>DeLIS over one simulator, not significant</li>
-        </ul>
-      </article>
-      <article class="verdict" aria-labelledby="v3-h">
-        <span class="verdict__tag is-none">No clear gain</span>
-        <h3 id="v3-h">Online shop</h3>
-        <p class="verdict__sub">Public τ²-bench retail tasks</p>
-        <p class="verdict__big">77%<small>tasks done safely by DeLIS; no trained agent clearly beat an untrained one</small></p>
-        <ul>
-          <li><b>76%</b>untrained agent, rules in its prompt</li>
-          <li><b>−20</b>points when every practice run started at an open detail</li>
-        </ul>
-      </article>
     </div>
-    <h3 class="charts-head">Inside the generated worlds</h3>
+    <div class="rows rows--top">
+      <details class="row"><summary><span class="row__text"><h3>1. Map the open details</h3><span class='row__line'>List every decision the written rules leave open.</span></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></summary><div class="row__body"><p>We call these points hinges: systems that all follow the rules can still disagree there.</p></div></details>
+      <details class="row"><summary><span class="row__text"><h3>2. Restart at the hinges</h3><span class='row__line'>Practise rare situations often.</span></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></summary><div class="row__body"><p>About half of the practice conversations restart just before a hinge. The rest run from the beginning, so whole tasks are still learned.</p></div></details>
+      <details class="row"><summary><span class="row__text"><h3>3. Never reward a lucky guess</h3><span class='row__line'>Act only when it is right on every system, otherwise check first.</span></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></summary><div class="row__body"><p>A guess can happen to work on one system. The agent should act only when every system variant we build from the rules agrees, and otherwise check or ask.</p></div></details>
+      <details class="row"><summary><span class="row__text"><h3>Two versions: DeLIS-SFT and DeLIS-GRPO</h3><span class='row__line'>One learns from a teacher, the other by trial and error.</span></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></summary><div class="row__body"><p><b>DeLIS-SFT</b> learns from a teacher that grades every turn by what the agent could know at that moment. Every DeLIS result on this page comes from this version.</p><p><b>DeLIS-GRPO</b> tries the tricky moments itself, on systems that settle them differently, so a guess that works on one fails on another. Its results are still to come.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · results -->
+<section id="results" aria-labelledby="results-h">
+  <div class="wrap">
+    <h2 id="results-h">What we found so far</h2>
+    <p class="section-lead">Clear gains in worlds we control, smaller or none closer to real use.</p>
+    <div class="verdicts">
+      <article class="verdict"><div class="verdict__top"><h3>Generated worlds</h3><span class="verdict__tag is-good">Clear gain</span></div>
+      <p class="verdict__big">96%</p><p class="verdict__line">of rare cases handled right, against 52% after training on one simulator</p>
+      <details class="more"><summary><span>Compare and read more</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></summary><ul><li><b>80%</b><span>many simulators with the same grading, normal starts</span></li><li><b>+16</b><span>points from restarting at rare hinges, 95% interval 9 to 24</span></li><li><b>0</b><span>points on common ones, as the theory predicts</span></li></ul><p>Six made-up worlds for orders, support tickets and access requests, where the right answer is always known.</p></details></article>
+      <article class="verdict"><div class="verdict__top"><h3>Acting on a check</h3><span class="verdict__tag is-good">Clear gain, own simulator</span></div>
+      <p class="verdict__big">191 of 200</p><p class="verdict__line">problems noticed and fixed, against 1 of 200 after training on one service</p>
+      <details class="more"><summary><span>Compare and read more</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></summary><ul><li><b>126</b><span>same grading, but random practice</span></li><li><b>114</b><span>many random services</span></li><li><b>199</b><span>times the single-service agents wrongly reported success</span></li></ul><p>All these agents looked; only some acted on what they saw. A test of the exact cause failed on 25 Dec, and the paper says so. We are now looking for public software, written by others, on which to repeat this test.</p></details></article>
+      <article class="verdict"><div class="verdict__top"><h3>Identity API (SCIM)</h3><span class="verdict__tag is-mixed">Mixed</span></div>
+      <p class="verdict__big">79%</p><p class="verdict__line">of tricky cases handled safely on independent servers, against 36% untrained</p>
+      <details class="more"><summary><span>Compare and read more</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></summary><ul><li><b>79%</b><span>many random simulators, so no lead for us here</span></li><li><b>74%</b><span>one simulator; our 4.7-point lead is not significant</span></li></ul><p>The test servers were written separately from our training and stayed sealed until the method was fixed.</p></details></article>
+      <article class="verdict"><div class="verdict__top"><h3>Online shop</h3><span class="verdict__tag is-none">No clear gain</span></div>
+      <p class="verdict__big">77%</p><p class="verdict__line">of tasks done safely, against 76% for an untrained agent</p>
+      <details class="more"><summary><span>Compare and read more</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></summary><ul><li><b>−20</b><span>points when every practice run started at an open detail</span></li></ul><p>Public τ²-bench retail tasks. No trained agent clearly beat an untrained one with the rules in its prompt.</p></details></article>
+    </div>
+    <details class="row row--wide" id="charts"><summary><span class="row__text"><h3>Charts from the generated worlds</h3><span class="row__line">By training method, by rarity, and on every system at once.</span></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></summary><div class="row__body">
     <div class="charts">
       <figure class="chart" aria-labelledby="c1-h">
         <h3 id="c1-h">Right calls on rare open details, by training method</h3>
@@ -224,53 +174,12 @@
         <div class="bars" id="chart-allpass"></div>
       </figure>
     </div>
+  
+    </div></details>
   </div>
 </section>
 
-<!-- 5 · checks -->
-<section id="checks" aria-labelledby="checks-h">
-  <div class="wrap split split--checks">
-    <div class="split__text">
-      <h2 id="checks-h">How we check our own results</h2>
-      <p>Each result has to pass checks that were fixed before we saw it.</p>
-      <p>Two outside experts reviewed the project in December. We recomputed every number they reported from our raw logs, and both sets held. One example the first review built on did not, and the paper now says so.</p>
-    </div>
-    <ul class="cards cards--2">
-      <li class="card">
-        <svg class="card__icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="6" width="28" height="36" rx="5"/><path d="M17 16h14M17 23h14M17 30h7"/><path d="M28 33l3 3 6-7" class="acc-line"/></svg>
-        <h3>Written down first</h3>
-        <p>Each test's question, measure and pass rule are registered before its data exist. Later changes are dated and explained.</p>
-      </li>
-      <li class="card">
-        <svg class="card__icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="12" width="34" height="26" rx="5"/><path d="M7 18l17 11 17-11"/><circle cx="24" cy="29" r="4" class="acc"/></svg>
-        <h3>Sealed tests</h3>
-        <p>Test systems are built by separate roles and stay sealed until the method is frozen.</p>
-      </li>
-      <li class="card">
-        <svg class="card__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M38 24a14 14 0 1 1-4.1-9.9"/><path d="M38 9v7h-7" class="acc-line"/></svg>
-        <h3>Outside reviews, recomputed</h3>
-        <p>Reviewers' numbers are recomputed from our own logs. Code from outside runs only in a locked-down sandbox. What changed is recorded in the paper.</p>
-      </li>
-      <li class="card">
-        <svg class="card__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40h32"/><path d="M13 40V22M22 40V12M31 40V33" /><circle cx="31" cy="28" r="3" class="acc"/></svg>
-        <h3>Weak results stay in</h3>
-        <p>The shop test, where no training helped, and the identity API's mixed result are reported in full.</p>
-      </li>
-      <li class="card">
-        <svg class="card__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M5 24s7-12 19-12 19 12 19 12-7 12-19 12S5 24 5 24z"/><circle cx="24" cy="24" r="5" class="acc"/></svg>
-        <h3>Looked before it acted</h3>
-        <p>A right answer can be luck. We re-read every test conversation and count it only if the agent read the evidence first and then acted on it. For DeLIS agents the two counts almost always agree.</p>
-      </li>
-      <li class="card">
-        <svg class="card__icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="7" width="30" height="34" rx="5"/><path d="M16 17h16M16 24h16M16 31h9"/><path d="M30 30l6 6M36 30l-6 6" class="acc-line"/></svg>
-        <h3>Tests a script could pass</h3>
-        <p>Some tests can be passed by doing the same safe thing every time. We find them and score them apart. DeLIS gains as much on those as on tests that need a look first.</p>
-      </li>
-    </ul>
-  </div>
-</section>
-
-<!-- 6 · live progress -->
+<!-- 4 · live progress -->
 <section class="band" id="progress" aria-labelledby="progress-h">
   <div class="wrap">
     <div class="progress-head">
@@ -279,20 +188,38 @@
     </div>
     <div class="roadmap" id="roadmap" hidden>
       <ol class="phases" id="phases" aria-label="Project phases, in order"></ol>
-      <p class="jobs" id="jobs"><i aria-hidden="true"></i><span></span></p>
     </div>
-    <div class="live-exps" id="exps"></div>
-    <div class="done-exps" id="done-exps" hidden><h3 class="done-exps__head">Finished experiments</h3><ul class="done-list" id="done-list"></ul></div>
+    <div class="list-head"><h3>Running now</h3><p class="jobs" id="jobs"><i aria-hidden="true"></i><span></span></p></div>
+    <div class="rows" id="exps"></div>
+    <details class="group" id="done-exps" hidden><summary><span id="done-count">Finished experiments</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></summary><div class="rows" id="done-list"></div></details>
     <noscript><p>Turn on JavaScript to see the live status, or open <a href="status.json">status.json</a>.</p></noscript>
   </div>
 </section>
 
-<!-- 7 · plan -->
+<!-- 5 · plan -->
 <section id="plan" aria-labelledby="plan-h">
   <div class="wrap">
-    <h2 id="plan-h">What just finished, what runs now, what comes next</h2>
-    <p class="section-lead">The plan changes as results come in, and this board changes with it.</p>
-    <div class="board" id="board"></div>
+    <h2 id="plan-h">What comes next</h2>
+    <div class="rows" id="next-list"></div>
+    <details class="group" id="done-plan" hidden><summary><span id="done-plan-count">Just finished</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></summary><div class="rows" id="done-plan-list"></div></details>
+  </div>
+</section>
+
+<!-- 6 · checks -->
+<section class="band" id="checks" aria-labelledby="checks-h">
+  <div class="wrap split split--checks">
+    <div class="split__text">
+      <h2 id="checks-h">How we check our own results</h2>
+      <p>Every result has to pass checks that were fixed before we saw it.</p>
+    </div>
+    <div class="rows">
+      <details class="row"><summary><span class="row__text"><h3>Written down first</h3></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></summary><div class="row__body"><p>Each test's question, measure and pass rule are registered before its data exist. Later changes are dated and explained.</p></div></details>
+      <details class="row"><summary><span class="row__text"><h3>Sealed tests</h3></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></summary><div class="row__body"><p>Test systems are built by separate roles and stay sealed until the method is frozen.</p></div></details>
+      <details class="row"><summary><span class="row__text"><h3>Outside reviews, recomputed</h3></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></summary><div class="row__body"><p>Two outside experts reviewed the project in December. We recomputed every number they reported from our raw logs, and all held. One example did not, and the paper says so.</p></div></details>
+      <details class="row"><summary><span class="row__text"><h3>Weak results stay in</h3></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></summary><div class="row__body"><p>The shop test, where no training helped, the identity API's mixed result and the failed test of 25 Dec are reported in full.</p></div></details>
+      <details class="row"><summary><span class="row__text"><h3>Looked before it acted</h3></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></summary><div class="row__body"><p>A right answer can be luck. We count it only if the agent read the evidence first and then acted on it. For DeLIS agents the two counts almost always agree.</p></div></details>
+      <details class="row"><summary><span class="row__text"><h3>Tests a script could pass</h3></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></summary><div class="row__body"><p>Some tests can be passed by doing the same safe thing every time. We score them apart. DeLIS gains as much on those as on tests that need a look first.</p></div></details>
+    </div>
   </div>
 </section>
 

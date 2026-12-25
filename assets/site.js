@@ -53,6 +53,7 @@
   cols.after(lab);
 
   // ---- Live status ----
+  var opened = new Set();
   function ago(iso) {
     var t = Date.parse(iso); if (!t) return "";
     var m = Math.round((Date.now() - t) / 60000);
@@ -94,76 +95,58 @@
     $("#jobs span").textContent = busy ? "On the cluster right now: " + (j.running || 0) + " running, " + (j.queued || 0) + " waiting in the queue."
       : "No jobs on the cluster right now.";
 
-    // ---- experiments: a running one in full (stages, practice mixes), finished ones as compact links ----
+    // ---- experiments and plan: one line each, details on demand; what the reader opened stays open on refresh ----
+    var CHEV = '<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>';
+    function split(t) { var m = /^([\s\S]+?[.!?])\s+(?=[A-Z0-9])([\s\S]+)$/.exec(t || ""); return m ? [m[1], m[2]] : [t || "", ""]; }
+    function row(id, summary, body) {
+      var d = el("details", "row"); d.id = id; d.open = opened.has(id);
+      d.innerHTML = "<summary>" + summary + CHEV + '</summary><div class="row__body">' + body + "</div>";
+      d.addEventListener("toggle", function () { if (d.open) opened.add(id); else opened.delete(id); });
+      return d;
+    }
+    function mixes(mx) {
+      if (!mx || !mx.rows) return "";
+      var top = mx.top || 32;
+      return '<p class="mix-head">' + esc(mx.title) + "</p>" +
+        '<p class="mix-legend"><span><i class="a" aria-hidden="true"></i>' + esc(mx.a) + '</span><span><i class="b" aria-hidden="true"></i>' + esc(mx.b) + "</span></p>" +
+        '<ol class="mix">' + mx.rows.map(function (r) {
+          var label = r[1] + r[2] ? r[1] + " " + (mx.sa || "examples of the first answer") + ", " + r[2] + " " + (mx.sb || "of the other") : (mx.none || "no examples of this check");
+          var track = r[1] + r[2] ? '<span class="mix__track" style="width:' + (((r[1] + r[2]) / top) * 62).toFixed(2) + '%">' +
+            (r[1] ? '<span class="mix__a" style="flex:' + r[1] + '"></span>' : "") + (r[2] ? '<span class="mix__b" style="flex:' + r[2] + '"></span>' : "") + "</span>" : "";
+          return '<li class="mix__row" tabindex="0" aria-label="' + esc(r[0] + ": " + label + (r[3] ? ", " + r[3] : "")) + '"><span>' + esc(r[0]) + "</span>" +
+            '<span class="mix__bar">' + track + (r[3] ? '<span class="mix__note">' + esc(r[3]) + "</span>" : "") + "</span>" +
+            '<span class="tip" role="tooltip">' + esc(label) + ".</span></li>";
+        }).join("") + "</ol>";
+    }
     var box = $("#exps"), dl = $("#done-list"); box.innerHTML = ""; dl.innerHTML = "";
-    var nFinished = 0;
     (s.experiments || []).forEach(function (x) {
       var stages = x.stages || [];
       var nDone = stages.filter(function (g) { return g.state === "done"; }).length;
-      var nAct = stages.filter(function (g) { return g.state === "active"; }).length;
-      var segs = stages.map(function (g) { return '<i class="is-' + esc(g.state) + '"></i>'; }).join("");
-      var count = nDone + " of " + stages.length + " stages finished" + (nAct ? ", " + nAct + " in progress" : "");
       var allDone = stages.length && nDone === stages.length;
-      if (allDone && !x.feature) {
-        nFinished++;
-        var li = el("li", "done-item");
-        li.innerHTML = '<a href="' + esc(x.link || "#results") + '"><span class="done-item__top"><h4>' + esc(x.name) + "</h4>" +
-          (x.badge ? '<span class="badge">' + esc(x.badge) + "</span>" : "") + "</span>" +
-          '<span class="segbar" role="img" aria-label="' + esc(count) + '">' + segs + "</span>" +
-          "<p>" + esc(count) + ' · <span>see the result</span></p></a>';
-        dl.appendChild(li);
-        return;
-      }
+      var count = nDone + " of " + stages.length + " stages finished";
+      var segs = stages.map(function (g) { return '<i class="is-' + esc(g.state) + '"></i>'; }).join("");
       var st = stages.map(function (g) {
         var state = g.state === "done" || g.state === "active" ? g.state : "todo";
         return '<li class="stage is-' + state + '"><span class="stage__icon">' + ICON[state] + "</span><span>" + esc(g.name) +
-          (state === "active" ? '<span class="tag">in progress</span>' : "") +
-          '<span class="visually-hidden"> (' + WORD[state] + ")</span>" +
-          (g.detail ? "<small>" + esc(g.detail) + "</small>" : "") + "</span></li>";
+          '<span class="visually-hidden"> (' + WORD[state] + ")</span>" + (g.detail ? "<small>" + esc(g.detail) + "</small>" : "") + "</span></li>";
       }).join("");
-      var mix = "";
-      if (x.mixes && x.mixes.rows) {
-        var mx = x.mixes, top = mx.top || 32;
-        mix = '<p class="mix-head">' + esc(mx.title) + "</p>" +
-          '<p class="mix-legend"><span><i class="a" aria-hidden="true"></i>' + esc(mx.a) + '</span><span><i class="b" aria-hidden="true"></i>' + esc(mx.b) + "</span></p>" +
-          '<ol class="mix">' + mx.rows.map(function (r) {
-            var label = r[1] + r[2] ? r[1] + " " + (mx.sa || "examples of the first answer") + ", " + r[2] + " " + (mx.sb || "of the other") : (mx.none || "no examples of this check");
-            var track = r[1] + r[2] ? '<span class="mix__track" style="width:' + (((r[1] + r[2]) / top) * 62).toFixed(2) + '%">' +
-              (r[1] ? '<span class="mix__a" style="flex:' + r[1] + '"></span>' : "") + (r[2] ? '<span class="mix__b" style="flex:' + r[2] + '"></span>' : "") + "</span>" : "";
-            return '<li class="mix__row" tabindex="0" aria-label="' + esc(r[0] + ": " + label + (r[3] ? ", " + r[3] : "")) + '"><span>' + esc(r[0]) + "</span>" +
-              '<span class="mix__bar">' + track + (r[3] ? '<span class="mix__note">' + esc(r[3]) + "</span>" : "") + "</span>" +
-              '<span class="tip" role="tooltip">' + esc(label) + ".</span></li>";
-          }).join("") + "</ol>";
-      }
-      var card = el("article", "live" + (allDone ? " is-done" : ""));
-      card.innerHTML = '<div class="exp__top"><h3>' + esc(x.name) + "</h3>" +
-        (x.badge ? '<span class="badge' + (allDone ? "" : " is-run") + '">' + esc(x.badge) + "</span>" : "") + "</div>" +
-        '<div class="live__main"><p class="exp__what">' + esc(x.what) + "</p>" +
-        '<div class="segbar" role="img" aria-label="' + esc(count) + '">' + segs + "</div>" +
-        '<p class="segcount">' + esc(count) + "</p>" +
-        '<ol class="stages">' + st + "</ol></div>" +
-        '<div class="live__side">' + mix + (x.now ? '<p class="exp__now"><b>' + esc(x.now_label || "Now") + "</b>" + esc(x.now) + "</p>" : "") + "</div>";
-      box.appendChild(card);
+      var now = split(x.now);
+      (allDone ? dl : box).appendChild(row("x-" + x.id,
+        '<span class="row__text"><h4>' + esc(x.name) + '</h4><span class="row__line">' + esc(now[0]) + "</span></span>" +
+        (allDone ? "" : '<span class="row__meter"><span class="segbar" role="img" aria-label="' + esc(count) + '">' + segs + "</span><small>" + esc(count) + "</small></span>"),
+        '<div class="cols-2"><div><p>' + esc(x.what) + "</p>" + (now[1] ? "<p>" + esc(now[1]) + "</p>" : "") + "</div><div>" + mixes(x.mixes) + '<ol class="stages">' + st + "</ol></div></div>"));
     });
-    $("#done-exps").hidden = !nFinished;
+    var nd = dl.children.length;
+    $("#done-exps").hidden = !nd; $("#done-count").textContent = nd + " finished experiments";
 
-    // ---- plan board: just finished / now / next / later ----
-    var COLS = [["done", "Just finished"], ["now", "Now"], ["next", "Next"], ["later", "Later"]];
-    var items = (s.next || []).map(function (n) {
-      return Object.assign({ status: n.status || (n.now ? "now" : "next") }, n);
+    var up = $("#next-list"), past = $("#done-plan-list"); up.innerHTML = ""; past.innerHTML = "";
+    (s.next || []).forEach(function (n, k) {
+      if (n.status === "now") return;                       // shown above, under "Running now"
+      (n.status === "done" ? past : up).appendChild(row("n-" + k,
+        '<span class="row__when">' + esc(n.when) + '</span><span class="row__text"><h4>' + esc(n.title) + "</h4></span>", "<p>" + esc(n.text) + "</p>"));
     });
-    var board = $("#board"); board.innerHTML = "";
-    COLS.forEach(function (c) {
-      var mine = items.filter(function (n) { return n.status === c[0]; });
-      if (!mine.length) return;
-      var col = el("section", "col-plan is-" + c[0]);
-      col.setAttribute("aria-label", c[1]);
-      col.innerHTML = '<h3 class="col-plan__head"><span>' + c[1] + '</span><span class="col-plan__n">' + mine.length + "</span></h3>" +
-        '<ol class="col-plan__list">' + mine.map(function (n) {
-          return '<li class="task"><span class="task__when">' + esc(n.when) + "</span><h4>" + esc(n.title) + "</h4><p>" + esc(n.text) + "</p></li>";
-        }).join("") + "</ol>";
-      board.appendChild(col);
-    });
+    var np = past.children.length;
+    $("#done-plan").hidden = !np; $("#done-plan-count").textContent = "Just finished (" + np + ")";
   }
   function load() {
     fetch("status.json?t=" + Date.now(), { cache: "no-store" })

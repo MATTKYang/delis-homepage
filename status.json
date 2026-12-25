@@ -1,18 +1,18 @@
 {
- "updated": "2026-12-25T14:40:02+00:00",
- "overall": 90,
+ "updated": "2026-12-25T14:54:54+00:00",
+ "overall": 91,
  "jobs": {
-  "running": 2,
-  "queued": 53
+  "running": 1,
+  "queued": 52
  },
  "experiments": [
   {
    "id": "check",
    "name": "Do agents act on what they check?",
-   "what": "Good agents check their work. In our development runs, agents trained on a single service did check, but when the check showed that something had gone wrong, almost none fixed it, and most reported success. Agents trained with DeLIS usually fixed it. We now test whether this holds.",
-   "now": "The first test passed on 25 Dec. On 40 new people, with a service that quietly drops a person from their groups when their login is suspended, agents trained on a single service fixed it in 1 of 200 conversations, although they looked every time and reported success in 199. DeLIS agents fixed it in 191 of 200, and agents trained on many random services in 114. Telling the single-service agents to compare what they expected with what they saw hardly helped (4 of 200). The comparison model, which has DeLIS's labels but not its targeting, fixed it in 126 of 200. So the targeting makes the difference, and not only the labels. The test of the cause failed on 25 Dec. We gave two single-service agents 16 practice conversations that show the bad answer; one then fixed 24 of 40 cases, the other only 3, and both had to reach 16. So we report the finding as an observation, and the paper keeps its current lead. Neither of our two independently written services can show this problem, so it rests on our own simulator for now.",
-   "badge": "Running",
-   "progress": 92,
+   "what": "Agents trained on a single service check their work, but when the check shows a problem, almost none fix it. We tested whether that holds, and what cures it.",
+   "now": "Our agents fixed 191 of 200 cases, single-service agents 1 of 200. The case: a service quietly drops a person from their groups when their login is suspended. Agents trained on many random services fixed 114. A comparison model with our grading but without our choice of practice moments fixed 126, so the choice of moments makes the difference. A test of the exact cause failed on 25 Dec: with 16 practice conversations that show the bad answer, one agent fixed 24 of 40 and the other 3, and both had to reach 16. With 4, they fixed 0 and 1. Next we repeat the first test on public software written by others, if we find a service that behaves this way.",
+   "badge": "Finished 25 Dec",
+   "progress": 100,
    "stages": [
     {
      "name": "Tests and pass rules written down",
@@ -27,7 +27,7 @@
     {
      "name": "Practice sets with a few bad answers",
      "state": "done",
-     "detail": "failed 25 Dec: 24 of 40 and 3 of 40, both had to reach 16; the smaller dose is still running"
+     "detail": "failed 25 Dec: with 16, 24 and 3 of 40 (both had to reach 16); with 4, 0 and 1"
     },
     {
      "name": "A service written by someone else",
@@ -41,16 +41,16 @@
     },
     {
      "name": "Planned analysis",
-     "state": "active",
-     "detail": "tests 1 and 2 and the comparison model analysed as planned; smaller dose to come"
+     "state": "done",
+     "detail": "25 Dec, as planned; in the paper"
     }
    ]
   },
   {
    "id": "practice",
    "name": "Practice or variety?",
-   "what": "Many projects train agents on as many simulated services as possible. Our data suggest something else matters more: how often the agent practises the tricky moment itself, and whether it sees every answer a check can give. We test the two against each other, with the same amount of training material: a handful of services with much practice, against about 300 services with little.",
-   "now": "Predictions were written down on 23 Dec, before any of these models existed. If a few well-practised services do not beat 300 varied ones, we drop the claim. As of 25 Dec, 31 of the 54 models are trained and 30 are tested; three of the six worlds are complete and the fourth is running. The results stay closed until all six worlds are done.",
+   "what": "Many projects train agents on as many simulated services as possible. We test whether practising the tricky moment itself matters more: a few services with much practice, against about 300 services with little.",
+   "now": "30 of 54 models are tested; the results stay closed until all six worlds are done. Predictions were written down on 23 Dec, before any model existed. If a few well-practised services do not beat 300 varied ones, we drop the claim.",
    "badge": "Running",
    "progress": 60,
    "stages": [
@@ -67,12 +67,12 @@
     {
      "name": "Training",
      "state": "active",
-     "detail": "27 of 54 small models, 24 Dec"
+     "detail": "31 of 54 small models, 25 Dec"
     },
     {
      "name": "Testing",
      "state": "active",
-     "detail": "27 of 54 models, 24 Dec"
+     "detail": "30 of 54, 25 Dec"
     },
     {
      "name": "Planned analysis",
@@ -85,7 +85,7 @@
    "id": "budget",
    "name": "How much practice does it take?",
    "what": "Our theory says that practising at the tricky moments needs far fewer practice conversations. We test that directly and add stronger comparison methods, including reinforcement learning.",
-   "now": "As of 24 Dec, 34 of the 144 practice-budget models are trained and the first ones are being tested. The small reinforcement-learning trial passed: ordinary reinforcement learning (GRPO) raised success on new tasks from 56% to 89.5%, so it is a strong comparison. On our main machines these runs now wait behind the new practice-or-variety test; part of the training is also queued on a second computer cluster.",
+   "now": "60 of 144 models are trained, and a second computer cluster is training more. In a small trial, ordinary reinforcement learning (GRPO) raised success on new tasks from 56% to 89.5%, so it is a strong comparison.",
    "badge": "Running",
    "progress": 67,
    "stages": [
@@ -107,7 +107,7 @@
     {
      "name": "Training",
      "state": "active",
-     "detail": "198 small models and 54 reinforcement-learning models"
+     "detail": "60 of 144 budget models, 25 Dec; then 54 with stronger methods and 54 by reinforcement learning"
     },
     {
      "name": "Testing",
@@ -125,7 +125,7 @@
    "id": "transfer",
    "name": "Does one step teach another?",
    "what": "Some equally rare situations gain a lot from DeLIS and others nothing. One reason may be that practising one step teaches a similar step for free. Small agents get the same 300 practice conversations except 8: in those 8 they practise one step, the other, or neither. Then we test both steps.",
-   "now": "Practising a step teaches it: afterwards agents got it right 92 to 100% of the time, against 0% for the control. Practising its sibling did not: 0% on the step not practised, in all three repeats. In the first repeat the agents read the history and took the right step but then told the customer the wrong status; the other two repeats did not do even that. So similar-looking steps each need their own practice, which DeLIS gives every rare step. As the written rule says, the test stops here.",
+   "now": "Practising one step did not teach a similar one. Practising a step teaches it: afterwards agents got it right 92 to 100% of the time, against 0% for the control. Practising its sibling did not: 0% on the step not practised, in all three repeats. In the first repeat the agents read the history and took the right step but then told the customer the wrong status; the other two repeats did not do even that. So similar-looking steps each need their own practice, which DeLIS gives every rare step. As the written rule says, the test stops here.",
    "badge": "Finished 21 Dec",
    "progress": 100,
    "stages": [
@@ -276,7 +276,7 @@
    "id": "tier1",
    "name": "Generated worlds",
    "what": "Generated worlds for orders, support tickets and access requests, where the exact right answer is always known.",
-   "now": "Finished 17 Dec. On sealed test worlds that no method saw in training, agents trained with our method made the right call on tricky cases 96% and 90% of the time, against 78% and 70% for agents trained on one simulator. Against many simulators with the same grading, the lead was smaller (1 to 13 points, mostly within noise). These comparisons were registered in advance as descriptive.",
+   "now": "On sealed worlds, our agents got 96% and 90% of tricky cases right, against 78% and 70% after one simulator. Against many simulators with the same grading, the lead was smaller (1 to 13 points, mostly within noise). These comparisons were registered in advance as descriptive.",
    "badge": "Finished 17 Dec",
    "progress": 100,
    "stages": [
@@ -312,7 +312,7 @@
    "id": "scim",
    "name": "Identity API (SCIM)",
    "what": "An agent manages user accounts and groups through the SCIM standard, then is tested on servers written independently of its training.",
-   "now": "Finished 15 Dec. Trained agents handled tricky cases safely 79% of the time, against 36% for an untrained agent given the documentation. Ours was not clearly better than training on one simulator (+4.7 points, not significant after the planned correction), so the paper's headline rests on the controlled worlds. Since 23 Dec we are adding one more comparison group of 5 models, to separate the effect of our labels from the effect of practising at tricky moments.",
+   "now": "Trained agents handled 79% of tricky cases safely, against 36% untrained. Ours was not clearly better than training on one simulator (+4.7 points, not significant after the planned correction), so the paper's headline rests on the controlled worlds.",
    "badge": "Finished 15 Dec",
    "progress": 100,
    "stages": [
@@ -358,7 +358,7 @@
    "id": "retail",
    "name": "Online shop (retail)",
    "what": "A customer-service agent for an online store talks to a simulated customer, on the public τ²-bench retail tasks.",
-   "now": "Finished 20 Dec. Our method's first version here started every practice conversation at a tricky moment and scored about 20 points lower. Rerun with our standard setting, where half start from the beginning, it is level with the best agents again (77% against 76%). No training clearly beat an untrained agent here. On 23 Dec we cancelled a planned re-test before it produced any result: our audit found that agents here already do as well on changed versions of the shop as on the original, so there was little left to gain. A check of existing models, running since 24 Dec, decides whether we train for this setting again.",
+   "now": "No training clearly beat an untrained agent. Our method's first version here started every practice conversation at a tricky moment and scored about 20 points lower. Rerun with our standard setting, where half start from the beginning, it is level with the best agents again (77% against 76%). On 23 Dec we cancelled a planned re-test before it produced any result: our audit found that agents here already do as well on changed versions of the shop as on the original, so there was little left to gain. A check of existing models, running since 24 Dec, decides whether we train for this setting again.",
    "badge": "Finished 20 Dec",
    "progress": 100,
    "stages": [
@@ -463,15 +463,27 @@
   },
   {
    "status": "next",
-   "when": "Early Jan",
-   "title": "DeLIS-GRPO in the other two settings",
-   "text": "Only if it helps in the generated worlds: first the user-directory servers, then the online shop if time allows."
+   "when": "Late Dec",
+   "title": "The same test on software we did not write",
+   "text": "An independent helper searches public software for a service that drops group memberships on suspension. The rules were written down first, and no new training is needed. If none exists, we say so."
+  },
+  {
+   "status": "next",
+   "when": "Late Dec",
+   "title": "Can a model write the list of open details?",
+   "text": "So far we write that list ourselves. We ask two strong models for it and compare it with ours."
   },
   {
    "status": "next",
    "when": "Late Dec",
    "title": "Final paper checks",
    "text": "An independent review of the whole paper, and a check of every reference before it is cited. The paper already holds the 25 Dec results."
+  },
+  {
+   "status": "next",
+   "when": "Early Jan",
+   "title": "DeLIS-GRPO in the other two settings",
+   "text": "Only if it helps in the generated worlds: first the user-directory servers, then the online shop if time allows."
   },
   {
    "status": "next",
@@ -498,8 +510,8 @@
    "state": "done"
   },
   {
-   "name": "Review and one more test",
-   "when": "19 to 30 Dec",
+   "name": "Final tests and review",
+   "when": "19 Dec to mid Jan",
    "state": "active"
   },
   {
