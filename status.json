@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T20:33:46+00:00",
+ "updated": "2026-12-25T20:35:54+00:00",
  "overall": 91,
  "jobs": {
   "running": 1,
@@ -50,7 +50,7 @@
    "id": "practice",
    "name": "Practice or variety?",
    "what": "Many projects train agents on as many simulated services as possible. We test whether practising the tricky moment itself matters more: a few services with much practice, against about 300 services with little.",
-   "now": "42 of 54 models are tested; the results stay closed until all six worlds are done. Predictions were written down on 23 Dec, before any model existed. If a few well-practised services do not beat 300 varied ones, we drop the claim.",
+   "now": "45 of 54 models are tested; the results stay closed until all six worlds are done. Predictions were written down on 23 Dec, before any model existed. If a few well-practised services do not beat 300 varied ones, we drop the claim.",
    "badge": "Running",
    "progress": 60,
    "stages": [
@@ -67,12 +67,12 @@
     {
      "name": "Training",
      "state": "active",
-     "detail": "44 of 54 small models, 25 Dec"
+     "detail": "48 of 54 small models, 26 Dec"
     },
     {
      "name": "Testing",
      "state": "active",
-     "detail": "42 of 54, 25 Dec; four of six worlds complete"
+     "detail": "45 of 54, 26 Dec; five of six worlds complete"
     },
     {
      "name": "Planned analysis",
