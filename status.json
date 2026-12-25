@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-25T00:33:30+00:00",
+ "updated": "2026-12-25T00:33:58+00:00",
  "overall": 85,
  "jobs": {
   "running": 0,
-  "queued": 57
+  "queued": 59
  },
  "experiments": [
   {
@@ -22,7 +22,7 @@
     {
      "name": "New cases for existing agents",
      "state": "active",
-     "detail": "40 new people, two versions of the service; running"
+     "detail": "1,951 of 2,160 conversations done; waiting for a free GPU"
     },
     {
      "name": "Practice sets with a few bad answers",
