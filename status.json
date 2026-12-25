@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T14:54:54+00:00",
+ "updated": "2026-12-25T15:12:23+00:00",
  "overall": 91,
  "jobs": {
   "running": 1,
@@ -10,7 +10,7 @@
    "id": "check",
    "name": "Do agents act on what they check?",
    "what": "Agents trained on a single service check their work, but when the check shows a problem, almost none fix it. We tested whether that holds, and what cures it.",
-   "now": "Our agents fixed 191 of 200 cases, single-service agents 1 of 200. The case: a service quietly drops a person from their groups when their login is suspended. Agents trained on many random services fixed 114. A comparison model with our grading but without our choice of practice moments fixed 126, so the choice of moments makes the difference. A test of the exact cause failed on 25 Dec: with 16 practice conversations that show the bad answer, one agent fixed 24 of 40 and the other 3, and both had to reach 16. With 4, they fixed 0 and 1. Next we repeat the first test on public software written by others, if we find a service that behaves this way.",
+   "now": "Our agents fixed 191 of 200 cases, single-service agents 1 of 200. The case: a service quietly drops a person from their groups when their login is suspended. Agents trained on many random services fixed 114. A comparison model with our grading but without our choice of practice moments fixed 126, so the choice of moments makes the difference. A test of the exact cause failed on 25 Dec: with 16 practice conversations that show the bad answer, one agent fixed 24 of 40 and the other 3, and both had to reach 16. With 4, they fixed 0 and 1. We wanted to repeat the first test on public software written by others, but none of the 60 projects we read behaves this way, so it stays a result on our own simulator. Real products do differ here: GitHub and GitLab remove the memberships, Okta keeps them.",
    "badge": "Finished 25 Dec",
    "progress": 100,
    "stages": [
@@ -450,6 +450,12 @@
    "text": "Our agents repaired 191 of 200 cases, single-service agents 1, although they always looked. The gain comes from choosing the right practice moments. A test of the exact cause failed, and the paper says so."
   },
   {
+   "status": "done",
+   "when": "25 Dec",
+   "title": "The same test on software we did not write",
+   "text": "An independent helper read the 60 most popular public candidates. None drops group memberships on suspension and lets them be restored, so there is no such test, and the paper says so."
+  },
+  {
    "status": "now",
    "when": "From 23 Dec",
    "title": "Practice or variety?",
@@ -460,12 +466,6 @@
    "when": "From 22 Dec",
    "title": "Practice-budget test",
    "text": "How many practice conversations each method needs, with stronger comparison methods and a reinforcement-learning version of DeLIS."
-  },
-  {
-   "status": "next",
-   "when": "Late Dec",
-   "title": "The same test on software we did not write",
-   "text": "An independent helper searches public software for a service that drops group memberships on suspension. The rules were written down first, and no new training is needed. If none exists, we say so."
   },
   {
    "status": "next",
