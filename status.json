@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T03:05:58+00:00",
+ "updated": "2026-12-26T04:13:19+00:00",
  "overall": 92,
  "jobs": {
   "running": 0,
@@ -469,7 +469,7 @@
   },
   {
    "status": "next",
-   "when": "Late Dec",
+   "when": "Rules fixed 26 Dec",
    "title": "Can a model write the list of open details?",
    "text": "So far we write that list ourselves. We ask two strong models for it and compare it with ours."
   },
