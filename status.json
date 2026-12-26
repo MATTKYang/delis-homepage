@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-26T01:19:20+00:00",
- "overall": 91,
+ "updated": "2026-12-26T01:19:30+00:00",
+ "overall": 92,
  "jobs": {
   "running": 1,
   "queued": 51
@@ -52,7 +52,7 @@
    "what": "Many projects train agents on as many simulated services as possible. We test whether practising the tricky moment itself matters more: a few services with much practice, against about 300 services with little.",
    "now": "51 of 54 models are tested; the results stay closed until all six worlds are done. Predictions were written down on 23 Dec, before any model existed. If a few well-practised services do not beat 300 varied ones, we drop the claim.",
    "badge": "Running",
-   "progress": 60,
+   "progress": 70,
    "stages": [
     {
      "name": "Predictions registered",
@@ -66,7 +66,7 @@
     },
     {
      "name": "Training",
-     "state": "active",
+     "state": "done",
      "detail": "All 54 small models trained, 26 Dec"
     },
     {
