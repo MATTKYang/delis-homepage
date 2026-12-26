@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-26T06:53:18+00:00",
- "overall": 92,
+ "updated": "2026-12-26T07:39:01+00:00",
+ "overall": 96,
  "jobs": {
   "running": 2,
   "queued": 54
@@ -50,9 +50,9 @@
    "id": "practice",
    "name": "Practice or variety?",
    "what": "Many projects train agents on as many simulated services as possible. We test whether practising the tricky moment itself matters more: a few services with much practice, against about 300 services with little.",
-   "now": "51 of 54 models are tested; the results stay closed until all six worlds are done. Predictions were written down on 23 Dec, before any model existed. If a few well-practised services do not beat 300 varied ones, we drop the claim.",
-   "badge": "Running",
-   "progress": 70,
+   "now": "Practice wins: with the same amount of training material, 3 to 7 well-practised services beat about 300 varied ones, 97% against 80% on rare cases. The lead is 17 points (95% interval 11 to 24) and shows in all six worlds. With the same practice at the tricky moments, 300 services do no better than the few (96% against 97%). The few services were chosen so that together they show every possible answer. We wrote down the pass rule on 23 Dec, before any of the 54 models existed, and a second script gives the same numbers. Our formula for how practice turns into skill also predicted the new models better than a formula that counts services.",
+   "badge": "Finished 26 Dec",
+   "progress": 100,
    "stages": [
     {
      "name": "Predictions registered",
@@ -71,13 +71,13 @@
     },
     {
      "name": "Testing",
-     "state": "active",
-     "detail": "51 of 54, 26 Dec; the last three need one more test round"
+     "state": "done",
+     "detail": "54 of 54, 26 Dec"
     },
     {
      "name": "Planned analysis",
-     "state": "todo",
-     "detail": ""
+     "state": "done",
+     "detail": "passed 26 Dec, as planned; in the paper"
     }
    ]
   },
@@ -456,10 +456,10 @@
    "text": "An independent helper read the 60 most popular public candidates. None drops group memberships on suspension and lets them be restored, so there is no such test, and the paper says so."
   },
   {
-   "status": "now",
-   "when": "From 23 Dec",
+   "status": "done",
+   "when": "26 Dec",
    "title": "Practice or variety?",
-   "text": "A few services with much practice at the tricky moments, against about 300 services with little."
+   "text": "Practice. A few services with much practice at the tricky moments beat about 300 services with little, 97% against 80% on rare cases. More services added nothing once the practice was equal."
   },
   {
    "status": "now",
