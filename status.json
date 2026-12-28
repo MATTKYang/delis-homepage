@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-28T05:47:20+00:00",
+ "updated": "2026-12-28T06:32:28+00:00",
  "overall": 96,
  "jobs": {
-  "running": 1,
-  "queued": 14
+  "running": 2,
+  "queued": 11
  },
  "experiments": [
   {
@@ -85,7 +85,7 @@
    "id": "budget",
    "name": "How much practice does it take?",
    "what": "Our theory says that practising at the tricky moments needs far fewer practice conversations. We test that directly and add stronger comparison methods, including reinforcement learning.",
-   "now": "113 of 144 models are trained. In a small trial, ordinary reinforcement learning (GRPO) raised success on new tasks from 56% to 89.5%, so it is a strong comparison.",
+   "now": "118 of 144 models are trained. In a small trial, ordinary reinforcement learning (GRPO) raised success on new tasks from 56% to 89.5%, so it is a strong comparison.",
    "badge": "Running",
    "progress": 67,
    "stages": [
@@ -107,7 +107,7 @@
     {
      "name": "Training",
      "state": "active",
-     "detail": "113 of 144 budget models, 25 Dec; then 54 with stronger methods and 54 by reinforcement learning"
+     "detail": "118 of 144 budget models, 28 Dec; then 54 with stronger methods and 54 by reinforcement learning"
     },
     {
      "name": "Testing",
@@ -468,10 +468,10 @@
    "text": "How many practice conversations each method needs, with stronger comparison methods and a reinforcement-learning version of DeLIS."
   },
   {
-   "status": "next",
-   "when": "Rules fixed 26 Dec",
+   "status": "done",
+   "when": "28 Dec",
    "title": "Can a model write the list of open details?",
-   "text": "So far we write that list ourselves. We ask two strong models for it and compare it with ours."
+   "text": "Only partly. Two strong models found 80% of the details on our own list, but only 27% of the hidden behaviours that real companies later changed. We had asked for 40%, so people still write the list."
   },
   {
    "status": "next",
