@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-29T15:39:30+00:00",
+ "updated": "2026-12-29T15:41:56+00:00",
  "overall": 97,
  "jobs": {
-  "running": 0,
-  "queued": 2
+  "running": 2,
+  "queued": 0
  },
  "experiments": [
   {
@@ -385,7 +385,7 @@
     {
      "name": "Training",
      "state": "done",
-     "detail": "27 of 21 models trained"
+     "detail": "21 of 21 models trained"
     },
     {
      "name": "Evaluation",
@@ -486,9 +486,9 @@
   },
   {
    "status": "next",
-   "when": "Late Dec",
+   "when": "Early Jan",
    "title": "Final paper checks",
-   "text": "An independent review of the whole paper, and a check of every reference before it is cited. The paper already holds the 25 Dec results."
+   "text": "An independent review of the whole paper, and a check of every reference before it is cited. The paper already holds the results up to 29 Dec."
   },
   {
    "status": "next",
