@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-29T11:23:33+00:00",
- "overall": 96,
+ "updated": "2026-12-29T11:53:40+00:00",
+ "overall": 97,
  "jobs": {
   "running": 1,
   "queued": 1
@@ -85,9 +85,9 @@
    "id": "budget",
    "name": "How much practice does it take?",
    "what": "Our theory says that practising at the tricky moments needs far fewer practice conversations. We test that directly and add stronger comparison methods, including reinforcement learning.",
-   "now": "143 of 144 models are trained. In a small trial, ordinary reinforcement learning (GRPO) raised success on new tasks from 56% to 89.5%, so it is a strong comparison.",
+   "now": "Part one is done. With the same number of practice conversations, DeLIS beats training on varied services on rare cases at every size we tried, from 75 to 1,200 conversations, by 13 to 26 points. Our main prediction was too bold, though: 75 DeLIS conversations only tied with 300 varied ones. Next come stronger comparison methods and reinforcement learning. In a small trial, ordinary reinforcement learning (GRPO) raised success on new tasks from 56% to 89.5%, so it is a strong comparison.",
    "badge": "Running",
-   "progress": 67,
+   "progress": 79,
    "stages": [
     {
      "name": "Predictions registered",
@@ -105,17 +105,22 @@
      "detail": "passed, 22 Dec"
     },
     {
-     "name": "Training",
-     "state": "active",
-     "detail": "143 of 144 budget models, 29 Dec; then 54 with stronger methods and 54 by reinforcement learning"
+     "name": "Training and testing at five sizes",
+     "state": "done",
+     "detail": "all 144 models, 29 Dec"
     },
     {
-     "name": "Testing",
-     "state": "active",
-     "detail": ""
+     "name": "Analysis of the five sizes",
+     "state": "done",
+     "detail": "29 Dec: main prediction failed, but the lead holds at every size; in the paper"
     },
     {
-     "name": "Planned analysis",
+     "name": "Stronger methods and reinforcement learning",
+     "state": "active",
+     "detail": "54 models each; both started 29 Dec"
+    },
+    {
+     "name": "Analysis of these",
      "state": "todo",
      "detail": ""
     }
@@ -462,16 +467,22 @@
    "text": "Practice. A few services with much practice at the tricky moments beat about 300 services with little, 97% against 80% on rare cases. More services added nothing once the practice was equal."
   },
   {
-   "status": "now",
-   "when": "From 22 Dec",
-   "title": "Practice-budget test",
-   "text": "How many practice conversations each method needs, with stronger comparison methods and a reinforcement-learning version of DeLIS."
-  },
-  {
    "status": "done",
    "when": "28 Dec",
    "title": "Can a model write the list of open details?",
    "text": "Only partly. Two strong models found 80% of the details on our own list, but only 27% of the hidden behaviours that real companies later changed. We had asked for 40%, so people still write the list."
+  },
+  {
+   "status": "done",
+   "when": "29 Dec",
+   "title": "How much practice does it take?",
+   "text": "DeLIS leads on rare cases at every training size, still by 13 points at 1,200 conversations. Our boldest prediction failed: 75 DeLIS conversations did not beat 300 varied ones, they only tied."
+  },
+  {
+   "status": "now",
+   "when": "From 29 Dec",
+   "title": "Stronger comparison methods",
+   "text": "Two simpler ways of choosing practice conversations, and reinforcement learning with and without DeLIS. 108 small models in all."
   },
   {
    "status": "next",
