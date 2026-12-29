@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T22:56:41+00:00",
+ "updated": "2026-12-29T22:57:18+00:00",
  "overall": 97,
  "jobs": {
   "running": 3,
@@ -317,8 +317,8 @@
    "id": "scim",
    "name": "Identity API (SCIM)",
    "what": "An agent manages user accounts and groups through the SCIM standard, then is tested on servers written independently of its training.",
-   "now": "Trained agents handled 79% of tricky cases safely, against 36% untrained. Ours was not clearly better than training on one simulator (+4.7 points, not significant after the planned correction), so the paper's headline rests on the controlled worlds.",
-   "badge": "Finished 15 Dec",
+   "now": "Trained agents handled 79% of tricky cases safely, against 36% untrained. Ours was not clearly better than training on one simulator (+4.7 points, not significant after the planned correction), so the paper's headline rests on the controlled worlds. On 30 Dec an extra comparison model, with our grading but ordinary practice, reached 78%, level with ours as we had predicted: on these servers ordinary practice already covers most tricky moments.",
+   "badge": "Finished 30 Dec",
    "progress": 100,
    "stages": [
     {
@@ -355,6 +355,11 @@
      "name": "Final analysis",
      "state": "done",
      "detail": "pre-registered analysis run 15 Dec; mixed result"
+    },
+    {
+     "name": "Extra comparison model",
+     "state": "done",
+     "detail": "14,350 sealed conversations, analysed 30 Dec by a separate analyst"
     }
    ],
    "link": "#results"
@@ -477,6 +482,12 @@
    "when": "29 Dec",
    "title": "How much practice does it take?",
    "text": "DeLIS leads on rare cases at every training size, still by 13 points at 1,200 conversations. Our boldest prediction failed: 75 DeLIS conversations did not beat 300 varied ones, they only tied."
+  },
+  {
+   "status": "done",
+   "when": "30 Dec",
+   "title": "What brings the gain on the directory servers?",
+   "text": "A comparison model with our grading but ordinary practice scored 78% on tricky cases, against 79% for ours. We had predicted a tie there, because ordinary practice already covers most of these moments."
   },
   {
    "status": "now",
