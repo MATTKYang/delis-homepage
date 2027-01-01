@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T21:17:26+00:00",
+ "updated": "2027-01-01T21:32:30+00:00",
  "jobs": {
   "running": 2,
   "queued": 3
@@ -45,13 +45,6 @@
    "total": 54,
    "unit": "models trained",
    "done": 54
-  },
-  {
-   "name": "A model seven times larger",
-   "what": "Can size replace practice? It gets the same cases and the rules, but no training.",
-   "total": 2600,
-   "unit": "conversations",
-   "done": 2577
   }
  ],
  "next": [
@@ -62,8 +55,8 @@
   },
   {
    "when": "Early January",
-   "title": "Size against practice",
-   "text": "The larger model's answers, next to DeLIS on the same cases."
+   "title": "Stronger rivals",
+   "text": "DeLIS next to agents that replay the cases they fail."
   },
   {
    "when": "14 and 22 January",
