@@ -1,8 +1,8 @@
 {
- "updated": "2027-01-01T19:47:05+00:00",
+ "updated": "2027-01-01T20:02:09+00:00",
  "jobs": {
-  "running": 1,
-  "queued": 5
+  "running": 2,
+  "queued": 4
  },
  "phases": [
   {
@@ -44,14 +44,14 @@
    "what": "Further baselines, such as replaying the cases an agent fails.",
    "total": 54,
    "unit": "models trained",
-   "done": 51
+   "done": 52
   },
   {
    "name": "A model seven times larger",
    "what": "Can size replace practice? It gets the same cases and the rules, but no training.",
    "total": 2600,
    "unit": "conversations",
-   "done": 1457
+   "done": 1630
   }
  ],
  "next": [
