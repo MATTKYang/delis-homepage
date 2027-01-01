@@ -1,8 +1,8 @@
 {
- "updated": "2027-01-01T19:16:58+00:00",
+ "updated": "2027-01-01T19:32:01+00:00",
  "jobs": {
-  "running": 0,
-  "queued": 6
+  "running": 1,
+  "queued": 5
  },
  "phases": [
   {
@@ -51,7 +51,7 @@
    "what": "Can size replace practice? It gets the same cases and the rules, but no training.",
    "total": 2600,
    "unit": "conversations",
-   "done": 1268
+   "done": 1457
   }
  ],
  "next": [
