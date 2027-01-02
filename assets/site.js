@@ -125,11 +125,11 @@
   })();
 
   // ---- results ----
-  var BARS = ["Untrained, rules in the prompt", "7× larger model, also untrained", "One simulator", "Many random simulators", "Random, with our grading", "DeLIS"];
-  var NOTE = ["The model as it comes, told all the rules.", "Almost seven times the size, told all the rules, with time to think.", "Taught on one system by an expert who knows that system.", "The usual recipe: many systems, keep what ended well.", "Same systems and grading as DeLIS, without targeted practice.", "Practice at the hinges, graded on every possible system."];
+  var BARS = ["Untrained, rules in the prompt", "7× larger model, also untrained", "One simulator", "Many random simulators", "Random, with our grading", "Replaying its own failures", "DeLIS"];
+  var NOTE = ["The model as it comes, told all the rules.", "Almost seven times the size, told all the rules, with time to think.", "Taught on one system by an expert who knows that system.", "The usual recipe: many systems, keep what ended well.", "Same systems and grading as DeLIS, without targeted practice.", "1,200 extra trial runs find the cases it fails, then it trains on those.", "Practice at the hinges, graded on every possible system."];
   var CHARTS = [
-    ["Rare situations", "Share of rare situations handled right, in six generated worlds where the right answer is always known.", [52.8, 70.4, 51.7, 72.8, 80.2, 96.2]],
-    ["Right on every system", "A stricter count: the same request must go right on every system that follows the rules.", [31.7, 50.0, 13.8, 39.6, 58.7, 90.8]],
+    ["Rare situations", "Share of rare situations handled right, in six generated worlds where the right answer is always known.", [52.8, 70.4, 51.7, 72.8, 80.2, 82.5, 96.2]],
+    ["Right on every system", "A stricter count: the same request must go right on every system that follows the rules.", [31.7, 50.0, 13.8, 39.6, 58.7, 56.1, 90.8]],
     ["Amount of practice", "Rare situations handled right, by number of practice conversations. Both lines use our grading.", null]
   ];
   var box = $("#chart"), bars = null;
@@ -168,7 +168,7 @@
   function chart(i) { $("#chart-what").textContent = CHARTS[i][1]; CHARTS[i][2] ? drawBars(CHARTS[i][2]) : drawLines(); cur = i; }
   var cur = 0, started = false;
   segment($("#chart-seg"), CHARTS.map(function (c) { return c[0]; }), 0, function (i) { started = true; chart(i); });
-  $("#chart-what").textContent = CHARTS[0][1]; drawBars([0, 0, 0, 0, 0, 0]);
+  $("#chart-what").textContent = CHARTS[0][1]; drawBars([0, 0, 0, 0, 0, 0, 0]);
   whenSeen(box, function () { if (!started) chart(0); });
   addEventListener("resize", function () { if (cur === 2) drawLines(); });
 

@@ -1,8 +1,8 @@
 {
- "updated": "2027-01-02T04:18:41+00:00",
+ "updated": "2027-01-02T04:23:00+00:00",
  "jobs": {
   "running": 2,
-  "queued": 2
+  "queued": 4
  },
  "phases": [
   {
@@ -40,11 +40,11 @@
    "done": 17
   },
   {
-   "name": "More ways to choose practice",
-   "what": "Further baselines, such as replaying the cases an agent fails.",
-   "total": 54,
-   "unit": "models trained",
-   "done": 54
+   "name": "An online shop",
+   "what": "Do its rare decisions come up once a test makes them? We check this before training any new agent.",
+   "total": 573,
+   "unit": "conversations",
+   "done": 325
   }
  ],
  "next": [
@@ -55,8 +55,8 @@
   },
   {
    "when": "Early January",
-   "title": "Stronger rivals",
-   "text": "DeLIS next to agents that replay the cases they fail."
+   "title": "The online shop",
+   "text": "If the rare decisions show up there, DeLIS trains on them next."
   },
   {
    "when": "14 and 22 January",
