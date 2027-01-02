@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T03:18:26+00:00",
+ "updated": "2027-01-02T03:33:30+00:00",
  "jobs": {
   "running": 3,
   "queued": 2
@@ -37,7 +37,7 @@
    "what": "DeLIS-GRPO against standard GRPO, from the same starting model.",
    "total": 36,
    "unit": "models trained",
-   "done": 16
+   "done": 17
   },
   {
    "name": "More ways to choose practice",
