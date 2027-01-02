@@ -1,8 +1,8 @@
 {
- "updated": "2027-01-02T09:54:06+00:00",
+ "updated": "2027-01-02T10:08:03+00:00",
  "jobs": {
-  "running": 2,
-  "queued": 2
+  "running": 0,
+  "queued": 4
  },
  "phases": [
   {
@@ -33,18 +33,18 @@
  ],
  "live": [
   {
-   "name": "Reinforcement learning",
-   "what": "DeLIS-GRPO against standard GRPO, from the same starting model.",
-   "total": 36,
+   "name": "DeLIS-GRPO",
+   "what": "Reinforcement learning that starts at the hinges.",
+   "total": 18,
    "unit": "models trained",
-   "done": 17
+   "done": 9
   },
   {
-   "name": "An online shop",
-   "what": "Do its rare decisions come up once a test makes them? We check this before training any new agent.",
-   "total": 573,
-   "unit": "conversations",
-   "done": 560
+   "name": "Standard GRPO",
+   "what": "The same learning rule and starting model, with random starts.",
+   "total": 18,
+   "unit": "models trained",
+   "done": 8
   }
  ],
  "next": [
@@ -54,9 +54,9 @@
    "text": "Does practising at the hinges also help reinforcement learning?"
   },
   {
-   "when": "Early January",
-   "title": "The online shop",
-   "text": "If the rare decisions show up there, DeLIS trains on them next."
+   "when": "Mid January",
+   "title": "On to the identity servers",
+   "text": "If it helps, reinforcement learning with DeLIS moves to the larger test next."
   },
   {
    "when": "14 and 22 January",
