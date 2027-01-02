@@ -1,8 +1,8 @@
 {
- "updated": "2027-01-02T12:53:34+00:00",
+ "updated": "2027-01-02T13:38:41+00:00",
  "jobs": {
-  "running": 1,
-  "queued": 3
+  "running": 2,
+  "queued": 2
  },
  "phases": [
   {
@@ -37,7 +37,7 @@
    "what": "Reinforcement learning that starts at the hinges.",
    "total": 18,
    "unit": "models trained",
-   "done": 9
+   "done": 10
   },
   {
    "name": "Standard GRPO",
